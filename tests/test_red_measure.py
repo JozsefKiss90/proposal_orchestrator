@@ -218,14 +218,14 @@ def test_docx_measure_margins_below_the_form(m, tmp_path):
 # --- the PDF ------------------------------------------------------------------------------------------------------------
 
 
-def _pdf(path: Path, pages):
-    """pages: list of lists of (y, text, size, superscript)."""
+def _pdf(path: Path, pages, x: float = 60):
+    """pages: list of lists of (y, text, size, superscript); every line starts at *x*."""
     pymupdf = pytest.importorskip("pymupdf")
     doc = pymupdf.open()
     for lines in pages:
         page = doc.new_page(width=595.3, height=841.9)
         for y, text, size, sup in lines:
-            page.insert_text((60, y), text, fontsize=size, fontname="tiro")
+            page.insert_text((x, y), text, fontsize=size, fontname="tiro")
             if sup:
                 page.insert_text((300, y), "1", fontsize=6, fontname="tiro")
     doc.save(path)
@@ -271,6 +271,21 @@ def test_findings(m, tmp_path):
     assert "pdf_text_below_11pt" in f and "docx_table_text_below_11pt" in f
     assert "line_spacing_below_single" in f and "condensed_character_spacing" in f
     assert "section1_not_on_page_5" not in f
+
+
+def test_pdf_sizes_are_trusted_only_where_the_text_meets_the_docx_margin(m, tmp_path):
+    # A Word PDF that PyMuPDF read in coordinates shrunk by about 0.727 (R1-2, 2026-11-20): the left text edge sat
+    # at 30.9 pt against a 15 mm (42.5 pt) margin, and every size came out 0.727 times too small.
+    d = m.docx_measure(_docx(tmp_path / "a.docx", _body()))           # left margin 20 mm = 56.7 pt
+    good = m.pdf_measure(_pdf(tmp_path / "good.pdf", _pages()), top_pt=56.7, bottom_pt=56.7)
+    assert abs(good["text_left_pt"] - 60) < 1
+    assert m.pdf_sizes_trusted(d, good) is True
+    assert "pdf_text_below_11pt" in m.findings_of(d, good)
+    shrunk = m.pdf_measure(_pdf(tmp_path / "shrunk.pdf", _pages(), x=41.2), top_pt=56.7, bottom_pt=56.7)
+    assert m.pdf_sizes_trusted(d, shrunk) is False
+    f = m.findings_of(d, shrunk)
+    assert "pdf_text_below_11pt" not in f and "pdf_text_below_8pt" not in f
+    assert "docx_table_text_below_11pt" in f                          # the docx checks still stand
 
 
 def test_findings_body_text_below_11pt_only_when_present(m, tmp_path):

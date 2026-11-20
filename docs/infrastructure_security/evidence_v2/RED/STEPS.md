@@ -121,3 +121,5 @@ What the lines mean:
 Private output in `$RedDir\R1-<n>`: `base.docx` (the dated copy later steps mark; its sha256 and time in
 `copy.json`), `accepted.docx`, `accepted.pdf`, `R1\measure.json`, `R1\budget.md` (pages now and pages at 30 per
 sub-section). Only `budget.md` is for people; it holds page numbers only.
+
+**Known limit of the PDF reading.** PyMuPDF can read a Word PDF in shrunk coordinates (R1-2: by about 0.727). `pdf_sizes_trusted=no` then marks the PDF sizes as unreliable, the size findings come from the docx, and fractional page lengths are approximate. Page numbers stay exact, because each heading is found on its own page.

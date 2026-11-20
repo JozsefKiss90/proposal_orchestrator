@@ -478,12 +478,14 @@ def pdf_measure(path: Path, top_pt: float, bottom_pt: float) -> dict:
     items: List[Tuple[float, str, str]] = []
     spans_at: List[Tuple[float, int, dict]] = []
     top_frac = 0.0
+    lefts: List[float] = []
     for idx, page in enumerate(doc):
         h = page.rect.height
         top_frac = top_pt / h
-        for block in page.get_text("dict")["blocks"]:
-            if block.get("type") != 0:
-                continue
+        blocks = [b for b in page.get_text("dict")["blocks"] if b.get("type") == 0]
+        if blocks:
+            lefts.append(min(b["bbox"][0] for b in blocks))
+        for block in blocks:
             for line in block["lines"]:
                 y0, y1 = line["bbox"][1], line["bbox"][3]
                 if y0 < top_pt - 1 or y1 > h - bottom_pt + 1:
@@ -535,10 +537,25 @@ def pdf_measure(path: Path, top_pt: float, bottom_pt: float) -> dict:
         "below11_chars": sum(below11.values()), "below11_pages": sorted(below11),
         "footnote_size_chars": sum(foot.values()), "footnote_size_pages": sorted(foot),
         "below8_chars": sum(below8.values()), "below8_pages": sorted(below8),
+        "text_left_pt": round(sorted(lefts)[len(lefts) // 2], 1) if lefts else 0.0,
     }
 
 
 # --- findings -----------------------------------------------------------------------------------------------------------
+
+
+PT_PER_MM = 72 / 25.4
+SCALE_TOLERANCE_PT = 6.0                         # about 2 mm: indents and table overhangs stay inside it
+
+
+def pdf_sizes_trusted(d: dict, p: dict) -> bool:
+    """True when the PDF's median left text edge meets the docx left margin. PyMuPDF read one Word PDF (R1-2,
+    2026-11-20) in coordinates shrunk by about 0.727, so every size it reported was 0.727 times too small, while
+    the operator saw 11 pt in Word and in the PDF. Then the size checks come from the docx alone."""
+    left = d["margins_mm"].get("left")
+    if left is None or not p.get("text_left_pt"):
+        return False
+    return abs(p["text_left_pt"] - left * PT_PER_MM) <= SCALE_TOLERANCE_PT
 
 
 def findings_of(d: dict, p: Optional[dict]) -> List[str]:
@@ -560,10 +577,11 @@ def findings_of(d: dict, p: Optional[dict]) -> List[str]:
     if p is not None:
         if p["section1_start_page"] != FORM["section_1_page"]:
             out.append("section1_not_on_page_5")
-        if p["below11_chars"]:
-            out.append("pdf_text_below_11pt")
-        if p["below8_chars"]:
-            out.append("pdf_text_below_8pt")
+        if pdf_sizes_trusted(d, p):
+            if p["below11_chars"]:
+                out.append("pdf_text_below_11pt")
+            if p["below8_chars"]:
+                out.append("pdf_text_below_8pt")
         if len(p["found"]) != len(ORDER):
             out.append("pdf_sub_sections_missing")
         if not p["end_found"]:
@@ -635,6 +653,8 @@ def measure(args) -> int:
     say("chars_per_page", p["chars_per_page"])
     say("times_share", p["times_share"])
     say("size_hist_pt", ";".join(f"{k}:{v}" for k, v in sorted(p["size_hist_pt"].items(), key=lambda kv: float(kv[0]))))
+    say("pdf_text_left_pt", p["text_left_pt"])
+    say("pdf_sizes_trusted", "yes" if pdf_sizes_trusted(d, p) else "no")
     say("below11_chars", p["below11_chars"])
     say("below11_pages", ",".join(map(str, p["below11_pages"])) or "none")
     say("footnote_size_chars", p["footnote_size_chars"])
