@@ -1,0 +1,335 @@
+{
+  "schema_id": "orch.phase5.impact_architecture.v1",
+  "run_id": "import uuid; print(uuid.uuid4())",
+  "impact_pathways": [
+    {
+      "pathway_id": "PW1",
+      "expected_impact_id": "EI-01",
+      "project_impact_id": "IMP1",
+      "project_outputs": [
+        "D4.1",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D6.2",
+        "D6.3"
+      ],
+      "outcomes": [
+        "OC3",
+        "OC6"
+      ],
+      "impact_narrative": "The project measures the same agricultural pressure gradient across farmland, freshwater ecotones and coastal waters. Three campaigns run under one protocol in WP4 and deliver comparable observation datasets (D4.1-D4.4). The classification and trend models in WP6 extend that evidence to European coverage (D6.2, D6.3). Each trend prediction carries the uncertainty the case benchmarks measured. Knowledge of status, trends and drivers improves because one measurement culture now spans three realms.",
+      "tier2b_source_ref": "Destination 'Biodiversity and ecosystem services' — Expected impact (WP Part 9, p.47)",
+      "validation_status": "Assumed"
+    },
+    {
+      "pathway_id": "PW2",
+      "expected_impact_id": "EI-02",
+      "project_impact_id": "IMP2",
+      "project_outputs": [
+        "D1.1",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D6.2",
+        "D6.3"
+      ],
+      "outcomes": [
+        "OC2",
+        "OC6"
+      ],
+      "impact_narrative": "WP3 releases the joint protocols, the crosswalk package and the provenance-tracked pipeline under FAIR terms (D3.1-D3.4). WP6 releases the classification models and their benchmarks (D6.2, D6.3). All are published to the open science cloud and the common data spaces. A group outside the consortium can apply them without asking the consortium for anything. The methods are available; the project measures reuse rather than promising it.",
+      "tier2b_source_ref": "Destination 'Biodiversity and ecosystem services' — Expected impact (WP Part 9, p.47)",
+      "validation_status": "Assumed"
+    },
+    {
+      "pathway_id": "PW3",
+      "expected_impact_id": "EI-03",
+      "project_impact_id": "IMP3",
+      "project_outputs": [
+        "D4.1",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D5.1",
+        "D5.2",
+        "D5.3"
+      ],
+      "outcomes": [
+        "OC3",
+        "OC4"
+      ],
+      "impact_narrative": "The three cases share one pressure and one measurement protocol. The project reports how the same agricultural load registers in the terrestrial, freshwater and marine realms (D4.1-D4.4). A single-realm study cannot ask that question. The molecular layer in WP5 joins genomic observation to the in-situ and remote-sensing record (D5.1-D5.3). Understanding of the crisis improves because the pathway from land to coast becomes observable.",
+      "tier2b_source_ref": "Destination 'Biodiversity and ecosystem services' — Expected impact (WP Part 9, p.47)",
+      "validation_status": "Assumed"
+    },
+    {
+      "pathway_id": "PW4",
+      "expected_impact_id": "EI-04",
+      "project_impact_id": "IMP4",
+      "project_outputs": [
+        "D1.2",
+        "D7.1",
+        "D7.2",
+        "D7.3",
+        "D7.4"
+      ],
+      "outcomes": [
+        "OC7"
+      ],
+      "impact_narrative": "The reporting-needs assessment in WP7 runs before the outputs are designed (D7.1). A competent authority can then use them without rework. The crosswalks in WP3 make a habitat label resolvable against the reporting classifications. Stakeholder work runs across the whole project, not as a closing phase (D7.4). The valuation clause of this impact is only partly addressed, and the project claims no valuation it does not run.",
+      "tier2b_source_ref": "Destination 'Biodiversity and ecosystem services' — Expected impact (WP Part 9, pp.47-48)",
+      "validation_status": "Assumed",
+      "note": "The valuation clause within EI-04 is marked Unresolved in Tier 3 impacts.json: no partner carries environmental economics, so the project improves the evidence a valuation rests on but runs none."
+    },
+    {
+      "pathway_id": "PW5",
+      "expected_impact_id": "EI-05",
+      "project_impact_id": "IMP5",
+      "project_outputs": [
+        "D1.2",
+        "D7.1",
+        "D7.2",
+        "D7.3",
+        "D7.4"
+      ],
+      "outcomes": [
+        "OC7"
+      ],
+      "impact_narrative": "Indicators derived from the observation chain reach farm-management tools through an existing multi-country user network (D7.2, D7.3). Practitioners are asked whether they can act on them. The protocol transfer in WP7 tests whether a second production context can run the same measurement. The uptake channel is a capability of one partner whose participation is Assumed. If that partner does not join, this pathway loses its route to practitioners.",
+      "tier2b_source_ref": "Destination 'Biodiversity and ecosystem services' — Expected impact (WP Part 9, p.48)",
+      "validation_status": "Assumed"
+    },
+    {
+      "pathway_id": "PW6",
+      "expected_impact_id": "EI-06",
+      "project_impact_id": "IMP6",
+      "project_outputs": [
+        "D1.1",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4"
+      ],
+      "outcomes": [
+        "OC2"
+      ],
+      "impact_narrative": "Every habitat label the project publishes carries a crosswalk to the European classification and to a global ecosystem typology (D3.2). Project occurrence records are published to the global data facilities the topic names (D3.4). WP3 builds the crosswalks and takes the harmonisation decisions to the standards bodies. The evidence becomes countable in an international assessment.",
+      "tier2b_source_ref": "Destination 'Biodiversity and ecosystem services' — Expected impact (WP Part 9, p.48)",
+      "validation_status": "Assumed"
+    }
+  ],
+  "kpis": [
+    {
+      "kpi_id": "K01",
+      "description": "Biodiversity knowledge gaps prioritised, each with the data need behind it named.",
+      "target": null,
+      "measurement_method": "Count of prioritised gaps, each paired with its named data need, recorded in the gap-and-data-need analysis.",
+      "traceable_to_deliverable": "D2.1",
+      "expected_impact_id": "EI-01",
+      "pathway_id": "PW1",
+      "target_status": "Assumed; no target number set until the consortium is confirmed."
+    },
+    {
+      "kpi_id": "K02",
+      "description": "Observation datasets delivered under one protocol, one per ecosystem realm.",
+      "target": null,
+      "measurement_method": "Count of observation datasets delivered under the single joint protocol, across the terrestrial, freshwater and marine realms.",
+      "traceable_to_deliverable": "D4.1",
+      "expected_impact_id": "EI-01",
+      "pathway_id": "PW1",
+      "target_status": "Assumed; no target number set until the consortium is confirmed."
+    },
+    {
+      "kpi_id": "K06",
+      "description": "Classification benchmark scores reported per case under the declared split, with uncertainty.",
+      "target": null,
+      "measurement_method": "Benchmark scores computed per case under the declared leakage-safe split and reported with uncertainty.",
+      "traceable_to_deliverable": "D6.2",
+      "expected_impact_id": "EI-01",
+      "pathway_id": "PW1",
+      "target_status": "Assumed; no target number set until the consortium is confirmed."
+    },
+    {
+      "kpi_id": "K07",
+      "description": "European-scale maps and trend predictions published with stated uncertainty.",
+      "target": null,
+      "measurement_method": "European-scale maps and trend predictions published, each carrying a stated uncertainty measure.",
+      "traceable_to_deliverable": "D6.3",
+      "expected_impact_id": "EI-01",
+      "pathway_id": "PW1",
+      "target_status": "Assumed; no target number set until the consortium is confirmed."
+    },
+    {
+      "kpi_id": "K05",
+      "description": "Training and validation sets published with a declared split protocol and a reproducible benchmark.",
+      "target": null,
+      "measurement_method": "Training and validation resource published with a documented split protocol and a benchmark an external group can reproduce.",
+      "traceable_to_deliverable": "D6.1",
+      "expected_impact_id": "EI-02",
+      "pathway_id": "PW2",
+      "target_status": "Assumed; no target number set until the consortium is confirmed."
+    },
+    {
+      "kpi_id": "K08",
+      "description": "Datasets and services registered in the open science cloud and the common data spaces.",
+      "target": null,
+      "measurement_method": "Count of datasets and services registered in the open science cloud and the common data spaces.",
+      "traceable_to_deliverable": "D3.4",
+      "expected_impact_id": "EI-02",
+      "pathway_id": "PW2",
+      "target_status": "Assumed; no target number set until the consortium is confirmed."
+    },
+    {
+      "kpi_id": "K04",
+      "description": "Harmonisation decisions tested in a realm that did not design them, and the share that survived.",
+      "target": null,
+      "measurement_method": "Cross-case verification records each harmonisation decision tested in a non-originating realm and reports the share that survived transfer.",
+      "traceable_to_deliverable": "D4.4",
+      "expected_impact_id": "EI-03",
+      "pathway_id": "PW3",
+      "target_status": "Assumed; no target number set until the consortium is confirmed."
+    },
+    {
+      "kpi_id": "K12",
+      "description": "Molecular records joinable to an in-situ and a satellite record of the same place through the published metadata.",
+      "target": null,
+      "measurement_method": "Count of molecular records that resolve to a co-located in-situ and satellite record through the published metadata standard.",
+      "traceable_to_deliverable": "D5.3",
+      "expected_impact_id": "EI-03",
+      "pathway_id": "PW3",
+      "target_status": "Assumed; no target number set until the consortium is confirmed."
+    },
+    {
+      "kpi_id": "K10",
+      "description": "Reporting obligations for which an output is accepted by a competent authority without rework.",
+      "target": null,
+      "measurement_method": "Count of reporting obligations for which a project output is accepted by a competent authority without rework.",
+      "traceable_to_deliverable": "D7.1",
+      "expected_impact_id": "EI-04",
+      "pathway_id": "PW4",
+      "target_status": "Assumed; no target number set until the consortium is confirmed."
+    },
+    {
+      "kpi_id": "K11",
+      "description": "Agricultural holdings in the user network that evaluate the indicators, and the share reporting they could act on them.",
+      "target": null,
+      "measurement_method": "Count of holdings in the user network that evaluate the indicators, and the share reporting they could act on them.",
+      "traceable_to_deliverable": "D7.3",
+      "expected_impact_id": "EI-05",
+      "pathway_id": "PW5",
+      "target_status": "Assumed; no target number set until the consortium is confirmed."
+    },
+    {
+      "kpi_id": "K03",
+      "description": "Share of the project's habitat labels that resolve to both the European classification and the global typology.",
+      "target": null,
+      "measurement_method": "Share of published habitat labels that resolve through the crosswalk package to both the European classification and the global ecosystem typology.",
+      "traceable_to_deliverable": "D3.2",
+      "expected_impact_id": "EI-06",
+      "pathway_id": "PW6",
+      "target_status": "Assumed; no target number set until the consortium is confirmed."
+    },
+    {
+      "kpi_id": "K09",
+      "description": "Harmonisation decisions submitted to the bodies that maintain the classifications, and their disposition.",
+      "target": null,
+      "measurement_method": "Count of harmonisation decisions submitted to the standards bodies, with the disposition of each recorded.",
+      "traceable_to_deliverable": "D3.4",
+      "expected_impact_id": "EI-06",
+      "pathway_id": "PW6",
+      "target_status": "Assumed; no target number set until the consortium is confirmed."
+    }
+  ],
+  "dissemination_plan": {
+    "activities": [
+      {
+        "activity_type": "FAIR open-access release of the joint sampling protocols, the crosswalk package and the provenance-tracked processing pipeline (D3.1-D3.4)",
+        "target_audience": "Ecosystem-assessment research groups and biodiversity data-infrastructure operators working across the terrestrial, freshwater and marine realms",
+        "responsible_partner": "WP3 lead (open-science releases and crosswalks)",
+        "timing": "Rolling from the first protocol release, with each package published as it stabilises"
+      },
+      {
+        "activity_type": "Publication of the classification and trend models, their leakage-safe benchmarks and the training and validation resource (D6.1-D6.3)",
+        "target_audience": "Remote-sensing and biodiversity machine-learning researchers reusing labelled datasets and reproducible benchmarks",
+        "responsible_partner": "WP6 lead (models and benchmarks)",
+        "timing": "From the first model release onward, benchmark scores reported per case with uncertainty"
+      },
+      {
+        "activity_type": "Registration of datasets, services and occurrence records in the open science cloud, the common data spaces and the global data facilities the topic names (D3.4)",
+        "target_audience": "International biodiversity assessment community and the maintainers of the European classification and the global ecosystem typology",
+        "responsible_partner": "WP3 lead (open-science releases and crosswalks)",
+        "timing": "Rolling as records pass provenance and quality checks"
+      },
+      {
+        "activity_type": "Submission of harmonisation decisions to the bodies that maintain the classifications, each with its disposition recorded (D3.4, T1.4)",
+        "target_audience": "Standards bodies maintaining the European classification and the global ecosystem typology",
+        "responsible_partner": "WP1 and WP3 leads (harmonisation and cooperation)",
+        "timing": "From the point harmonisation decisions are stable through to project end"
+      },
+      {
+        "activity_type": "Peer-reviewed reporting of how one agricultural pressure gradient registers across three realms, joined to the molecular record (D4.1-D4.4, D5.1-D5.3)",
+        "target_audience": "Biodiversity science community studying land-to-coast pressure transfer that single-realm studies cannot observe",
+        "responsible_partner": "WP4 and WP5 leads (campaigns and molecular layer)",
+        "timing": "As case results mature, ahead of the European-scale extension"
+      }
+    ],
+    "open_access_policy": "All publications and underlying data are released under FAIR terms to the European Open Science Cloud and the common data spaces, so a group outside the consortium can apply the methods without asking the consortium for anything. A data management plan is delivered as a distinct deliverable within the first six months and updated periodically. Every released label carries a crosswalk to the European classification and to a global ecosystem typology so the evidence is countable in an international assessment."
+  },
+  "exploitation_plan": {
+    "activities": [
+      {
+        "activity_type": "Delivery of reporting outputs shaped by a reporting-needs assessment run before the outputs are designed (D7.1, D7.2)",
+        "expected_result": "Reporting obligations for which a competent authority accepts a project output without rework",
+        "responsible_partner": "WP7 lead (reporting and stakeholder uptake)",
+        "timing": "Needs assessment in the first project year; outputs from the second year onward"
+      },
+      {
+        "activity_type": "Embedding of biodiversity indicators derived from the observation chain into farm-management tools through an existing multi-country user network (D7.2, D7.3)",
+        "expected_result": "Agricultural holdings in the user network evaluate the indicators and report whether they could act on them",
+        "responsible_partner": "P05 (practitioner uptake channel; participation Assumed)",
+        "timing": "From the point validated indicators exist through to project end"
+      },
+      {
+        "activity_type": "Reuse of the crosswalk package to resolve a habitat label against the European and global classifications (D3.2)",
+        "expected_result": "External groups resolve project habitat labels to both classifications without consortium involvement",
+        "responsible_partner": "WP3 lead (open-science releases and crosswalks)",
+        "timing": "From first stable crosswalk release onward"
+      },
+      {
+        "activity_type": "Transfer of the measurement protocol to a second production context (WP7)",
+        "expected_result": "Evidence of whether a second production context can run the same measurement",
+        "responsible_partner": "WP7 lead (reporting and stakeholder uptake)",
+        "timing": "Second half of the project"
+      }
+    ],
+    "ipr_strategy": "Results are released as open methods, data and models under FAIR and open licences, because the exploitation route the project claims is uptake and reuse, not proprietary protection. Tier 3 carries no explicit IPR data, so no protection measure is asserted beyond open licensing and non-proprietary contributions to the standards bodies. The valuation clause within the fourth destination impact is not exploited: no partner carries environmental economics, and the project improves the evidence a valuation rests on rather than running one."
+  },
+  "sustainability_mechanism": {
+    "description": "Results persist because the methods, data and models are released FAIR to the European Open Science Cloud, the common data spaces and the global data facilities, where they remain available and reusable after the project without any consortium involvement. Every project habitat label resolves through the crosswalk package to the maintained European classification and to a global ecosystem typology, and the harmonisation decisions are taken to the standards bodies that maintain those classifications. Adoption by those bodies embeds the results in infrastructures that outlive the four-year project. The practitioner route to farm-management tools runs through an existing multi-country user network that continues after project end, though it depends on one partner whose participation is Assumed.",
+    "responsible_partners": [
+      "WP3 lead (open-science releases, crosswalks and standards submissions)",
+      "WP6 lead (models, benchmarks and training resource)",
+      "P05 (practitioner uptake channel; participation Assumed)"
+    ]
+  },
+  "communication_plan": {
+    "activities": [
+      {
+        "activity_type": "Public field demonstrations of the three case campaigns, staged for a non-specialist audience rather than for researchers",
+        "target_audience": "Growers in the multi-country user network and the regional and agricultural-sector press",
+        "objective": "Make the land-to-coast agricultural pressure story visible to the farming public and show what biodiversity-friendly practice is being tested",
+        "responsible_partner": "WP7 lead with P05 (practitioner uptake channel)",
+        "timing": "During the campaign seasons in each case"
+      },
+      {
+        "activity_type": "Plain-language outputs on biodiversity status, trends and the drivers of loss, drawn from the observation chain",
+        "target_audience": "The interested public and policymakers as an audience, distinct from the reporting authorities addressed by exploitation",
+        "objective": "Raise awareness of the biodiversity crisis and the sustainable-use response, addressing the awareness clause of the fourth destination impact",
+        "responsible_partner": "WP7 lead (reporting and stakeholder uptake)",
+        "timing": "Rolling across the project, not as a closing phase"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3042 @@
+{
+  "schema_id": "orch.dev_graph.demo_snapshot_summary.v1",
+  "project": "DEMO-BIODIV-2027",
+  "profile_version": "ria-2026-2027",
+  "snapshot_id": "sha256:68c0a8b75235fe00649de7c56a08b18d151edbda0fd5921656473aef2f64d573",
+  "policy_version": "sha256:edb15758d1faf46a9703de75639bbd1a02f2989041ad1db5556dc85d36281338",
+  "budget": 3000,
+  "inputs": [
+    "docs/tier3_project_instantiation/architecture_inputs/milestones_seed.json",
+    "docs/tier3_project_instantiation/architecture_inputs/objectives.json",
+    "docs/tier3_project_instantiation/architecture_inputs/workpackage_seed.json",
+    "docs/tier3_project_instantiation/consortium/partners.json",
+    "docs/tier3_project_instantiation/source_materials/sources.json",
+    "docs/tier4_orchestration_state/dev_graph/documents/DEMO-BIODIV-2027_part_b/1101b2a653c543a41f77a203eb1ca9f60c3d77c152ede75e8f0548a9b3283981.json"
+  ],
+  "node_count": 267,
+  "edge_count": 455,
+  "nodes_by_type": {
+    "artifact_version": 1,
+    "claim": 147,
+    "deliverable": 24,
+    "milestone": 8,
+    "objective": 6,
+    "participant": 12,
+    "passage": 3,
+    "source": 24,
+    "task": 35,
+    "work_package": 7
+  },
+  "edges_by_predicate": {
+    "assigned_to": 42,
+    "constrained_by": 22,
+    "consumes": 36,
+    "contributes_to": 122,
+    "expressed_in": 150,
+    "produces": 59,
+    "validated_by": 24
+  },
+  "seed_tasks": [
+    "T3.1",
+    "T4.1",
+    "T1.1"
+  ],
+  "views": [
+    "blind_pre_evaluation",
+    "change_impact_planning",
+    "controlled_revision",
+    "engineering",
+    "historical_feedback_analysis",
+    "integrity_audit"
+  ],
+  "exclusions_by_reason_total": {
+    "not_relevant": 38,
+    "over_budget": 1224,
+    "policy_forbidden": 5
+  },
+  "packages_with_a_policy_exclusion": [
+    [
+      "T1.1",
+      "controlled_revision"
+    ],
+    [
+      "T4.1",
+      "blind_pre_evaluation"
+    ],
+    [
+      "T4.1",
+      "controlled_revision"
+    ]
+  ],
+  "packages": [
+    {
+      "task": "T3.1",
+      "view": "blind_pre_evaluation",
+      "package_id": "sha256:ab3a19e024475ecf2c23cddb4752150a771f7dd9a6d05d58d54f93fe8a1422e1",
+      "package_hash": "sha256:8f72defb8b004ecc2dd84374424d8e3bab64388f8e165b5530370676bfb81301",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/ab3a19e024475ecf",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 16,
+      "mandatory_count": 54,
+      "exclusion_count": 77,
+      "over_budget_count": 77,
+      "over_budget_required_count": 39,
+      "over_budget_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.1",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D5.1",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D7.1",
+        "D7.3",
+        "D7.4",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "P01",
+        "P02",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P11",
+        "P12",
+        "SRC-COPERNICUS",
+        "SRC-EMBAL",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-LUCAS",
+        "SRC-WP9-P73",
+        "SRC-WP9-P74",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.1",
+        "T1.3",
+        "T1.5",
+        "T2.1",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T2.5",
+        "T3.5",
+        "T3.6",
+        "T4.2",
+        "T4.3",
+        "T4.4",
+        "T4.5",
+        "T5.3",
+        "T5.4",
+        "T6.2",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.1",
+        "T7.2",
+        "T7.3",
+        "T7.4",
+        "T7.5",
+        "WP1",
+        "WP2",
+        "WP4",
+        "WP5",
+        "WP6",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "over_budget": 77
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "P03",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P04",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P09",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P10",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "SRC-EOSC",
+          "type": "source",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP3",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 19258,
+      "minimum_budget_for_completeness": 22632
+    },
+    {
+      "task": "T3.1",
+      "view": "change_impact_planning",
+      "package_id": "sha256:fcc7a636505b5605df87b05cbd1675843a3eb423dba31f04f22163a59505b596",
+      "package_hash": "sha256:8f72defb8b004ecc2dd84374424d8e3bab64388f8e165b5530370676bfb81301",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/fcc7a636505b5605",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 16,
+      "mandatory_count": 68,
+      "exclusion_count": 91,
+      "over_budget_count": 91,
+      "over_budget_required_count": 53,
+      "over_budget_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.1",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D5.1",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D7.1",
+        "D7.2",
+        "D7.3",
+        "D7.4",
+        "MS1",
+        "MS2",
+        "MS3",
+        "MS4",
+        "MS5",
+        "MS6",
+        "MS7",
+        "MS8",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6",
+        "P01",
+        "P02",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P11",
+        "P12",
+        "SRC-BIRDS-DIR",
+        "SRC-COPERNICUS",
+        "SRC-EMBAL",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-HABITATS-DIR",
+        "SRC-LUCAS",
+        "SRC-MSFD",
+        "SRC-NRR",
+        "SRC-WP9-P73",
+        "SRC-WP9-P74",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.1",
+        "T1.3",
+        "T1.5",
+        "T2.1",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T2.5",
+        "T3.5",
+        "T3.6",
+        "T4.2",
+        "T4.3",
+        "T4.4",
+        "T4.5",
+        "T5.3",
+        "T5.4",
+        "T6.2",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.1",
+        "T7.2",
+        "T7.3",
+        "T7.4",
+        "T7.5",
+        "WP1",
+        "WP2",
+        "WP4",
+        "WP5",
+        "WP6",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "over_budget": 91
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "P03",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P04",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P09",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P10",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "SRC-EOSC",
+          "type": "source",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP3",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 21885,
+      "minimum_budget_for_completeness": 25495
+    },
+    {
+      "task": "T3.1",
+      "view": "controlled_revision",
+      "package_id": "sha256:6eab5b762df74a6ae9f298be32ee3e60f2bb8bae10aaef58eae485b215c5c947",
+      "package_hash": "sha256:8f72defb8b004ecc2dd84374424d8e3bab64388f8e165b5530370676bfb81301",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/6eab5b762df74a6a",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 16,
+      "mandatory_count": 34,
+      "exclusion_count": 50,
+      "over_budget_count": 46,
+      "over_budget_required_count": 19,
+      "over_budget_ids": [
+        "D1.1",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.1",
+        "D5.1",
+        "D6.1",
+        "O2",
+        "P01",
+        "P02",
+        "P06",
+        "P07",
+        "P08",
+        "P11",
+        "P12",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.1",
+        "T1.5",
+        "T2.1",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T2.5",
+        "T3.5",
+        "T3.6",
+        "T4.2",
+        "T4.3",
+        "T4.4",
+        "T4.5",
+        "T5.3",
+        "T5.4",
+        "T6.2",
+        "T6.3",
+        "T6.5",
+        "T7.1",
+        "T7.4",
+        "T7.5",
+        "WP1",
+        "WP4",
+        "WP5",
+        "WP6"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "not_relevant": 4,
+        "over_budget": 46
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "P03",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P04",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P09",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P10",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "SRC-EOSC",
+          "type": "source",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP3",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 11428,
+      "minimum_budget_for_completeness": 14698
+    },
+    {
+      "task": "T3.1",
+      "view": "engineering",
+      "package_id": "sha256:de0ead04ee61504cd3439c3adb5b046797cd029d4c9c052414fdc275557f682f",
+      "package_hash": "sha256:8f72defb8b004ecc2dd84374424d8e3bab64388f8e165b5530370676bfb81301",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/de0ead04ee61504c",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 16,
+      "mandatory_count": 54,
+      "exclusion_count": 83,
+      "over_budget_count": 83,
+      "over_budget_required_count": 39,
+      "over_budget_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.1",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D5.1",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D7.1",
+        "D7.3",
+        "D7.4",
+        "MS2",
+        "MS3",
+        "MS4",
+        "MS5",
+        "MS6",
+        "MS8",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "P01",
+        "P02",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P11",
+        "P12",
+        "SRC-COPERNICUS",
+        "SRC-EMBAL",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-LUCAS",
+        "SRC-WP9-P73",
+        "SRC-WP9-P74",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.1",
+        "T1.3",
+        "T1.5",
+        "T2.1",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T2.5",
+        "T3.5",
+        "T3.6",
+        "T4.2",
+        "T4.3",
+        "T4.4",
+        "T4.5",
+        "T5.3",
+        "T5.4",
+        "T6.2",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.1",
+        "T7.2",
+        "T7.3",
+        "T7.4",
+        "T7.5",
+        "WP1",
+        "WP2",
+        "WP4",
+        "WP5",
+        "WP6",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "over_budget": 83
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "P03",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P04",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P09",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P10",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "SRC-EOSC",
+          "type": "source",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP3",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 19258,
+      "minimum_budget_for_completeness": 23402
+    },
+    {
+      "task": "T3.1",
+      "view": "historical_feedback_analysis",
+      "package_id": "sha256:b0b0cc3d3d1096121694160ec07410a3e37b928a1b226d9862e5ce16832ea3af",
+      "package_hash": "sha256:8f72defb8b004ecc2dd84374424d8e3bab64388f8e165b5530370676bfb81301",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/b0b0cc3d3d109612",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 16,
+      "mandatory_count": 34,
+      "exclusion_count": 51,
+      "over_budget_count": 47,
+      "over_budget_required_count": 19,
+      "over_budget_ids": [
+        "D1.1",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.1",
+        "D5.1",
+        "D6.1",
+        "MS2",
+        "O2",
+        "P01",
+        "P02",
+        "P06",
+        "P07",
+        "P08",
+        "P11",
+        "P12",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.1",
+        "T1.5",
+        "T2.1",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T2.5",
+        "T3.5",
+        "T3.6",
+        "T4.2",
+        "T4.3",
+        "T4.4",
+        "T4.5",
+        "T5.3",
+        "T5.4",
+        "T6.2",
+        "T6.3",
+        "T6.5",
+        "T7.1",
+        "T7.4",
+        "T7.5",
+        "WP1",
+        "WP4",
+        "WP5",
+        "WP6"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "not_relevant": 4,
+        "over_budget": 47
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "P03",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P04",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P09",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P10",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "SRC-EOSC",
+          "type": "source",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP3",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 11428,
+      "minimum_budget_for_completeness": 14848
+    },
+    {
+      "task": "T3.1",
+      "view": "integrity_audit",
+      "package_id": "sha256:288ecf8fade07b50ea033ab4b45b4c33a7b2c9ec9cbf96dadc6900c806245079",
+      "package_hash": "sha256:8f72defb8b004ecc2dd84374424d8e3bab64388f8e165b5530370676bfb81301",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/288ecf8fade07b50",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 16,
+      "mandatory_count": 54,
+      "exclusion_count": 83,
+      "over_budget_count": 83,
+      "over_budget_required_count": 39,
+      "over_budget_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.1",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D5.1",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D7.1",
+        "D7.3",
+        "D7.4",
+        "MS2",
+        "MS3",
+        "MS4",
+        "MS5",
+        "MS6",
+        "MS8",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "P01",
+        "P02",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P11",
+        "P12",
+        "SRC-COPERNICUS",
+        "SRC-EMBAL",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-LUCAS",
+        "SRC-WP9-P73",
+        "SRC-WP9-P74",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.1",
+        "T1.3",
+        "T1.5",
+        "T2.1",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T2.5",
+        "T3.5",
+        "T3.6",
+        "T4.2",
+        "T4.3",
+        "T4.4",
+        "T4.5",
+        "T5.3",
+        "T5.4",
+        "T6.2",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.1",
+        "T7.2",
+        "T7.3",
+        "T7.4",
+        "T7.5",
+        "WP1",
+        "WP2",
+        "WP4",
+        "WP5",
+        "WP6",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "over_budget": 83
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "P03",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P04",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P09",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P10",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "SRC-EOSC",
+          "type": "source",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP3",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 19258,
+      "minimum_budget_for_completeness": 23402
+    },
+    {
+      "task": "T4.1",
+      "view": "blind_pre_evaluation",
+      "package_id": "sha256:e1ca39e99f08c455288a1f75529c5047c81ef7f69afdedf67c6a9f55038bc08c",
+      "package_hash": "sha256:96a93e1e6efc2a22e607e0818b4af333f7d5f93c2d6569986cf266d89b909f63",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/e1ca39e99f08c455",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 17,
+      "mandatory_count": 58,
+      "exclusion_count": 80,
+      "over_budget_count": 79,
+      "over_budget_required_count": 43,
+      "over_budget_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D5.1",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D7.1",
+        "D7.2",
+        "D7.3",
+        "D7.4",
+        "O1",
+        "O2",
+        "O4",
+        "O6",
+        "P02",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P12",
+        "SRC-BIRDS-DIR",
+        "SRC-EMBAL",
+        "SRC-EOSC",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-HABITATS-DIR",
+        "SRC-LUCAS",
+        "SRC-MSFD",
+        "SRC-NRR",
+        "SRC-WP9-P73",
+        "SRC-WP9-P74",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.1",
+        "T1.3",
+        "T1.4",
+        "T1.5",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T3.2",
+        "T3.3",
+        "T3.4",
+        "T3.5",
+        "T3.6",
+        "T4.3",
+        "T4.4",
+        "T5.1",
+        "T5.2",
+        "T5.4",
+        "T6.1",
+        "T6.2",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.1",
+        "T7.2",
+        "T7.3",
+        "T7.5",
+        "WP1",
+        "WP2",
+        "WP3",
+        "WP5",
+        "WP6",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "over_budget": 79,
+        "policy_forbidden": 1
+      },
+      "policy_forbidden_count": 1,
+      "policy_forbidden": [
+        {
+          "id": "MS6",
+          "type": "milestone",
+          "detail": "traversal_not_permitted:validated_by"
+        }
+      ],
+      "not_confirmed": [
+        {
+          "id": "D4.1",
+          "type": "deliverable",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P01",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P03",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P06",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P07",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P10",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P11",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T2.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T2.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T7.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP4",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 19067,
+      "minimum_budget_for_completeness": 23666
+    },
+    {
+      "task": "T4.1",
+      "view": "change_impact_planning",
+      "package_id": "sha256:3d61777524e8b013a3ef992951b8fedfd79d824086555d70429f7a6431566ff5",
+      "package_hash": "sha256:4ff411a2beb3640b0b0d035bfe7f71e45e044526dd4b81d00f0f9e2ab7435df5",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/3d61777524e8b013",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 17,
+      "mandatory_count": 67,
+      "exclusion_count": 90,
+      "over_budget_count": 90,
+      "over_budget_required_count": 51,
+      "over_budget_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.1",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D5.1",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D7.1",
+        "D7.2",
+        "D7.3",
+        "D7.4",
+        "MS1",
+        "MS2",
+        "MS3",
+        "MS4",
+        "MS5",
+        "MS6",
+        "MS7",
+        "MS8",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6",
+        "P02",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P12",
+        "SRC-BIRDS-DIR",
+        "SRC-COPERNICUS",
+        "SRC-EMBAL",
+        "SRC-EOSC",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-HABITATS-DIR",
+        "SRC-LUCAS",
+        "SRC-MSFD",
+        "SRC-NRR",
+        "SRC-WP9-P73",
+        "SRC-WP9-P74",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.1",
+        "T1.3",
+        "T1.4",
+        "T1.5",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T3.2",
+        "T3.3",
+        "T3.4",
+        "T3.5",
+        "T3.6",
+        "T4.3",
+        "T4.4",
+        "T5.1",
+        "T5.2",
+        "T5.4",
+        "T6.1",
+        "T6.2",
+        "T6.3",
+        "T6.5",
+        "T7.1",
+        "T7.2",
+        "T7.3",
+        "T7.5",
+        "WP1",
+        "WP2",
+        "WP3",
+        "WP5",
+        "WP6",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "over_budget": 90
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "P01",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P03",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P06",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P07",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P10",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P11",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T2.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T2.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T7.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP4",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 21797,
+      "minimum_budget_for_completeness": 25495
+    },
+    {
+      "task": "T4.1",
+      "view": "controlled_revision",
+      "package_id": "sha256:d93c014940e419193c4e2d1ff96b1dc0f7272dcca3d2a668e2e346d7573b4365",
+      "package_hash": "sha256:96a93e1e6efc2a22e607e0818b4af333f7d5f93c2d6569986cf266d89b909f63",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/d93c014940e41919",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 17,
+      "mandatory_count": 29,
+      "exclusion_count": 49,
+      "over_budget_count": 42,
+      "over_budget_required_count": 14,
+      "over_budget_ids": [
+        "D2.3",
+        "D3.1",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D5.2",
+        "D7.3",
+        "O4",
+        "P02",
+        "P05",
+        "P08",
+        "P09",
+        "SRC-EMBAL",
+        "SRC-LUCAS",
+        "SRC-WP9-P75",
+        "T1.1",
+        "T1.3",
+        "T1.4",
+        "T1.5",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T3.2",
+        "T3.3",
+        "T3.4",
+        "T4.3",
+        "T4.4",
+        "T5.1",
+        "T5.4",
+        "T6.1",
+        "T6.2",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.1",
+        "T7.3",
+        "T7.5",
+        "WP1",
+        "WP2",
+        "WP3",
+        "WP5",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D2.3",
+      "exclusions_by_reason": {
+        "not_relevant": 6,
+        "over_budget": 42,
+        "policy_forbidden": 1
+      },
+      "policy_forbidden_count": 1,
+      "policy_forbidden": [
+        {
+          "id": "MS6",
+          "type": "milestone",
+          "detail": "traversal_not_permitted:validated_by"
+        }
+      ],
+      "not_confirmed": [
+        {
+          "id": "D4.1",
+          "type": "deliverable",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P01",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P03",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P06",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P07",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P10",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P11",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T2.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T2.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T7.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP4",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 9492,
+      "minimum_budget_for_completeness": 13016
+    },
+    {
+      "task": "T4.1",
+      "view": "engineering",
+      "package_id": "sha256:92341a7b006cb2adce4230c285b6c33722dd55250b7dd79dfdb750231e51f706",
+      "package_hash": "sha256:96a93e1e6efc2a22e607e0818b4af333f7d5f93c2d6569986cf266d89b909f63",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/92341a7b006cb2ad",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 17,
+      "mandatory_count": 58,
+      "exclusion_count": 84,
+      "over_budget_count": 84,
+      "over_budget_required_count": 43,
+      "over_budget_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D5.1",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D7.1",
+        "D7.2",
+        "D7.3",
+        "D7.4",
+        "MS2",
+        "MS5",
+        "MS6",
+        "MS7",
+        "MS8",
+        "O1",
+        "O2",
+        "O4",
+        "O6",
+        "P02",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P12",
+        "SRC-BIRDS-DIR",
+        "SRC-EMBAL",
+        "SRC-EOSC",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-HABITATS-DIR",
+        "SRC-LUCAS",
+        "SRC-MSFD",
+        "SRC-NRR",
+        "SRC-WP9-P73",
+        "SRC-WP9-P74",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.1",
+        "T1.3",
+        "T1.4",
+        "T1.5",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T3.2",
+        "T3.3",
+        "T3.4",
+        "T3.5",
+        "T3.6",
+        "T4.3",
+        "T4.4",
+        "T5.1",
+        "T5.2",
+        "T5.4",
+        "T6.1",
+        "T6.2",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.1",
+        "T7.2",
+        "T7.3",
+        "T7.5",
+        "WP1",
+        "WP2",
+        "WP3",
+        "WP5",
+        "WP6",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "over_budget": 84
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "D4.1",
+          "type": "deliverable",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P01",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P03",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P06",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P07",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P10",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P11",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T2.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T2.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T7.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP4",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 19067,
+      "minimum_budget_for_completeness": 24316
+    },
+    {
+      "task": "T4.1",
+      "view": "historical_feedback_analysis",
+      "package_id": "sha256:be9377ca2973353dc43bd187133b81f5955b7a4f5e9c91f182cae43c1c291446",
+      "package_hash": "sha256:96a93e1e6efc2a22e607e0818b4af333f7d5f93c2d6569986cf266d89b909f63",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/be9377ca2973353d",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 17,
+      "mandatory_count": 29,
+      "exclusion_count": 49,
+      "over_budget_count": 43,
+      "over_budget_required_count": 14,
+      "over_budget_ids": [
+        "D2.3",
+        "D3.1",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D5.2",
+        "D7.3",
+        "MS6",
+        "O4",
+        "P02",
+        "P05",
+        "P08",
+        "P09",
+        "SRC-EMBAL",
+        "SRC-LUCAS",
+        "SRC-WP9-P75",
+        "T1.1",
+        "T1.3",
+        "T1.4",
+        "T1.5",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T3.2",
+        "T3.3",
+        "T3.4",
+        "T4.3",
+        "T4.4",
+        "T5.1",
+        "T5.4",
+        "T6.1",
+        "T6.2",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.1",
+        "T7.3",
+        "T7.5",
+        "WP1",
+        "WP2",
+        "WP3",
+        "WP5",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D2.3",
+      "exclusions_by_reason": {
+        "not_relevant": 6,
+        "over_budget": 43
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "D4.1",
+          "type": "deliverable",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P01",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P03",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P06",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P07",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P10",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P11",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T2.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T2.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T7.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP4",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 9492,
+      "minimum_budget_for_completeness": 13162
+    },
+    {
+      "task": "T4.1",
+      "view": "integrity_audit",
+      "package_id": "sha256:cc593e89415e8d465e272d51fda5995a2e5e7d94da8e0c75961c0255727ea7f8",
+      "package_hash": "sha256:96a93e1e6efc2a22e607e0818b4af333f7d5f93c2d6569986cf266d89b909f63",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/cc593e89415e8d46",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 17,
+      "mandatory_count": 58,
+      "exclusion_count": 84,
+      "over_budget_count": 84,
+      "over_budget_required_count": 43,
+      "over_budget_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D5.1",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D7.1",
+        "D7.2",
+        "D7.3",
+        "D7.4",
+        "MS2",
+        "MS5",
+        "MS6",
+        "MS7",
+        "MS8",
+        "O1",
+        "O2",
+        "O4",
+        "O6",
+        "P02",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P12",
+        "SRC-BIRDS-DIR",
+        "SRC-EMBAL",
+        "SRC-EOSC",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-HABITATS-DIR",
+        "SRC-LUCAS",
+        "SRC-MSFD",
+        "SRC-NRR",
+        "SRC-WP9-P73",
+        "SRC-WP9-P74",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.1",
+        "T1.3",
+        "T1.4",
+        "T1.5",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T3.2",
+        "T3.3",
+        "T3.4",
+        "T3.5",
+        "T3.6",
+        "T4.3",
+        "T4.4",
+        "T5.1",
+        "T5.2",
+        "T5.4",
+        "T6.1",
+        "T6.2",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.1",
+        "T7.2",
+        "T7.3",
+        "T7.5",
+        "WP1",
+        "WP2",
+        "WP3",
+        "WP5",
+        "WP6",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "over_budget": 84
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "D4.1",
+          "type": "deliverable",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P01",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P03",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P06",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P07",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P10",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P11",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T2.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T2.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T3.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T7.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP4",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 19067,
+      "minimum_budget_for_completeness": 24316
+    },
+    {
+      "task": "T1.1",
+      "view": "blind_pre_evaluation",
+      "package_id": "sha256:f037746f9eb574f3ebf7f7c2e408ceab36700ed4f07adaf9e59a54ff217f22f2",
+      "package_hash": "sha256:9f1f134d5dcf6f68c1d7cd10a54d9c154b7c02d65f2f61ac77275f629edd143d",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/f037746f9eb574f3",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 9,
+      "mandatory_count": 16,
+      "exclusion_count": 72,
+      "over_budget_count": 72,
+      "over_budget_required_count": 8,
+      "over_budget_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.1",
+        "D4.3",
+        "D4.4",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D7.4",
+        "O1",
+        "O2",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "SRC-EOSC",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-WP9-P74",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.2",
+        "T1.3",
+        "T1.4",
+        "T2.1",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T2.5",
+        "T3.1",
+        "T3.2",
+        "T3.3",
+        "T3.4",
+        "T3.5",
+        "T3.6",
+        "T4.2",
+        "T4.3",
+        "T4.4",
+        "T4.5",
+        "T5.1",
+        "T5.2",
+        "T6.1",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.2",
+        "T7.4",
+        "T7.5",
+        "WP2",
+        "WP3",
+        "WP4",
+        "WP5",
+        "WP6",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "over_budget": 72
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "P01",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP1",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 9696,
+      "minimum_budget_for_completeness": 20438
+    },
+    {
+      "task": "T1.1",
+      "view": "change_impact_planning",
+      "package_id": "sha256:ad989c763de0748ae9771afc5cdfa2e39929db903fba0020ec973a6fcf396501",
+      "package_hash": "sha256:9f1f134d5dcf6f68c1d7cd10a54d9c154b7c02d65f2f61ac77275f629edd143d",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/ad989c763de0748a",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 9,
+      "mandatory_count": 45,
+      "exclusion_count": 98,
+      "over_budget_count": 98,
+      "over_budget_required_count": 37,
+      "over_budget_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.1",
+        "D4.2",
+        "D4.3",
+        "D4.4",
+        "D5.1",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D7.1",
+        "D7.2",
+        "D7.3",
+        "D7.4",
+        "MS1",
+        "MS2",
+        "MS3",
+        "MS4",
+        "MS5",
+        "MS6",
+        "MS7",
+        "MS8",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "SRC-BIRDS-DIR",
+        "SRC-COPERNICUS",
+        "SRC-EMBAL",
+        "SRC-EOSC",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-HABITATS-DIR",
+        "SRC-LUCAS",
+        "SRC-MSFD",
+        "SRC-NRR",
+        "SRC-WP9-P74",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.2",
+        "T1.3",
+        "T1.4",
+        "T2.1",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T2.5",
+        "T3.1",
+        "T3.2",
+        "T3.3",
+        "T3.4",
+        "T3.5",
+        "T3.6",
+        "T4.2",
+        "T4.3",
+        "T4.4",
+        "T4.5",
+        "T5.1",
+        "T5.2",
+        "T6.1",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.1",
+        "T7.2",
+        "T7.3",
+        "T7.4",
+        "T7.5",
+        "WP2",
+        "WP3",
+        "WP4",
+        "WP5",
+        "WP6",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "over_budget": 98
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "P01",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP1",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 19177,
+      "minimum_budget_for_completeness": 25495
+    },
+    {
+      "task": "T1.1",
+      "view": "controlled_revision",
+      "package_id": "sha256:63c1cc9c7e89607bfa9dce9ab60e5f9dc37aeeda3cd76058cd581619ea0b45fc",
+      "package_hash": "sha256:4785463f52ec55b99a6162b4dc3c1b6d8306db53ce4ee0bc4ec1037e322a48bf",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/63c1cc9c7e89607b",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 10,
+      "mandatory_count": 7,
+      "exclusion_count": 37,
+      "over_budget_count": 26,
+      "over_budget_required_count": 1,
+      "over_budget_ids": [
+        "O2",
+        "P02",
+        "P10",
+        "SRC-WP9-P75",
+        "T1.2",
+        "T1.3",
+        "T1.4",
+        "T2.2",
+        "T2.3",
+        "T3.1",
+        "T3.2",
+        "T3.3",
+        "T3.5",
+        "T3.6",
+        "T4.1",
+        "T4.3",
+        "T4.4",
+        "T4.5",
+        "T5.4",
+        "T6.1",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.5",
+        "WP2",
+        "WP3"
+      ],
+      "first_item_that_did_not_fit": "O2",
+      "exclusions_by_reason": {
+        "not_relevant": 8,
+        "over_budget": 26,
+        "policy_forbidden": 3
+      },
+      "policy_forbidden_count": 3,
+      "policy_forbidden": [
+        {
+          "id": "MS2",
+          "type": "milestone",
+          "detail": "traversal_not_permitted:validated_by"
+        },
+        {
+          "id": "MS3",
+          "type": "milestone",
+          "detail": "traversal_not_permitted:validated_by"
+        },
+        {
+          "id": "MS8",
+          "type": "milestone",
+          "detail": "traversal_not_permitted:validated_by"
+        }
+      ],
+      "not_confirmed": [
+        {
+          "id": "D1.1",
+          "type": "deliverable",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "D1.2",
+          "type": "deliverable",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "D1.3",
+          "type": "deliverable",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P01",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP1",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 5411,
+      "minimum_budget_for_completeness": 9597
+    },
+    {
+      "task": "T1.1",
+      "view": "engineering",
+      "package_id": "sha256:644ad23f2561320025a763956766c3fd48a3c91ec3065a82e93eb4630f81a9a2",
+      "package_hash": "sha256:9f1f134d5dcf6f68c1d7cd10a54d9c154b7c02d65f2f61ac77275f629edd143d",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/644ad23f25613200",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 9,
+      "mandatory_count": 16,
+      "exclusion_count": 76,
+      "over_budget_count": 76,
+      "over_budget_required_count": 8,
+      "over_budget_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.1",
+        "D4.3",
+        "D4.4",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D7.3",
+        "D7.4",
+        "MS2",
+        "MS3",
+        "MS8",
+        "O1",
+        "O2",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "SRC-EOSC",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-WP9-P74",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.2",
+        "T1.3",
+        "T1.4",
+        "T2.1",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T2.5",
+        "T3.1",
+        "T3.2",
+        "T3.3",
+        "T3.4",
+        "T3.5",
+        "T3.6",
+        "T4.2",
+        "T4.3",
+        "T4.4",
+        "T4.5",
+        "T5.1",
+        "T5.2",
+        "T6.1",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.2",
+        "T7.4",
+        "T7.5",
+        "WP2",
+        "WP3",
+        "WP4",
+        "WP5",
+        "WP6",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "over_budget": 76
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "P01",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP1",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 9696,
+      "minimum_budget_for_completeness": 20886
+    },
+    {
+      "task": "T1.1",
+      "view": "historical_feedback_analysis",
+      "package_id": "sha256:0977a9cbc68a813d409f9a022dd511887f2ef22fd3bf5f080609ed7f7c2e252e",
+      "package_hash": "sha256:4785463f52ec55b99a6162b4dc3c1b6d8306db53ce4ee0bc4ec1037e322a48bf",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/0977a9cbc68a813d",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 10,
+      "mandatory_count": 7,
+      "exclusion_count": 37,
+      "over_budget_count": 27,
+      "over_budget_required_count": 1,
+      "over_budget_ids": [
+        "MS8",
+        "O2",
+        "P02",
+        "P10",
+        "SRC-WP9-P75",
+        "T1.2",
+        "T1.3",
+        "T1.4",
+        "T2.2",
+        "T2.3",
+        "T3.1",
+        "T3.2",
+        "T3.3",
+        "T3.5",
+        "T3.6",
+        "T4.1",
+        "T4.3",
+        "T4.4",
+        "T4.5",
+        "T5.4",
+        "T6.1",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.5",
+        "WP2",
+        "WP3"
+      ],
+      "first_item_that_did_not_fit": "MS8",
+      "exclusions_by_reason": {
+        "not_relevant": 10,
+        "over_budget": 27
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "D1.1",
+          "type": "deliverable",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "D1.2",
+          "type": "deliverable",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "D1.3",
+          "type": "deliverable",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "P01",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP1",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 5411,
+      "minimum_budget_for_completeness": 9721
+    },
+    {
+      "task": "T1.1",
+      "view": "integrity_audit",
+      "package_id": "sha256:90b2bdf6b8f22ba3504ee4e928ab379d051d7e3ca4503a467342019a21ee2a14",
+      "package_hash": "sha256:9f1f134d5dcf6f68c1d7cd10a54d9c154b7c02d65f2f61ac77275f629edd143d",
+      "path": "docs/tier4_orchestration_state/dev_graph/packages/90b2bdf6b8f22ba3",
+      "completeness": "incomplete",
+      "worst_declared_status": "Assumed",
+      "included_count": 9,
+      "mandatory_count": 16,
+      "exclusion_count": 76,
+      "over_budget_count": 76,
+      "over_budget_required_count": 8,
+      "over_budget_ids": [
+        "D1.1",
+        "D1.2",
+        "D1.3",
+        "D2.1",
+        "D2.2",
+        "D2.3",
+        "D3.1",
+        "D3.2",
+        "D3.3",
+        "D3.4",
+        "D4.1",
+        "D4.3",
+        "D4.4",
+        "D5.2",
+        "D5.3",
+        "D6.1",
+        "D6.2",
+        "D6.3",
+        "D7.3",
+        "D7.4",
+        "MS2",
+        "MS3",
+        "MS8",
+        "O1",
+        "O2",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "SRC-EOSC",
+        "SRC-EUNIS",
+        "SRC-FAIR",
+        "SRC-GET",
+        "SRC-WP9-P74",
+        "SRC-WP9-P75",
+        "SRC-WP9-P76",
+        "T1.2",
+        "T1.3",
+        "T1.4",
+        "T2.1",
+        "T2.2",
+        "T2.3",
+        "T2.4",
+        "T2.5",
+        "T3.1",
+        "T3.2",
+        "T3.3",
+        "T3.4",
+        "T3.5",
+        "T3.6",
+        "T4.2",
+        "T4.3",
+        "T4.4",
+        "T4.5",
+        "T5.1",
+        "T5.2",
+        "T6.1",
+        "T6.3",
+        "T6.4",
+        "T6.5",
+        "T7.2",
+        "T7.4",
+        "T7.5",
+        "WP2",
+        "WP3",
+        "WP4",
+        "WP5",
+        "WP6",
+        "WP7"
+      ],
+      "first_item_that_did_not_fit": "D1.1",
+      "exclusions_by_reason": {
+        "over_budget": 76
+      },
+      "policy_forbidden_count": 0,
+      "policy_forbidden": [],
+      "not_confirmed": [
+        {
+          "id": "P01",
+          "type": "participant",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T1.5",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T4.1",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.3",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T5.4",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "T6.2",
+          "type": "task",
+          "declared_status": "Assumed"
+        },
+        {
+          "id": "WP1",
+          "type": "work_package",
+          "declared_status": "Assumed"
+        }
+      ],
+      "minimum_budget_for_mandatory": 9696,
+      "minimum_budget_for_completeness": 20886
+    }
+  ]
+}

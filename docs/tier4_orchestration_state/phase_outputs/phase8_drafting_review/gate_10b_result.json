@@ -1,0 +1,42 @@
+{
+  "schema_id": "orch.gate_result.v1",
+  "gate_id": "gate_10b_impact_completeness",
+  "gate_kind": "exit",
+  "run_id": "import uuid; print(uuid.uuid4())",
+  "manifest_version": "1.1",
+  "library_version": "1.0",
+  "constitution_version": "21430b0",
+  "input_fingerprint": "sha256:dfac293cffc4552982190eaa8ccb9d98f314cad188ae13d97f94f834bd23231a",
+  "input_artifact_fingerprints": {
+    "docs/tier4_orchestration_state/phase_outputs/phase7_budget_gate/budget_gate_assessment.json": "sha256:040f34cfacf80e5f40fe9378d7c8fb035b4afa8748fc48482801ca36ec590bdf",
+    "docs/tier5_deliverables/proposal_sections/impact_section.json": "sha256:f4a0ed18c5f0f76bc6a1e591f2902c00c9ee3b2d4993347098cee960b822a7c4"
+  },
+  "evaluated_at": "2026-10-02T10:28:53.602619+00:00",
+  "repo_root": "C:\\Code\\proposal_demo\\proposal_orchestrator",
+  "status": "pass",
+  "deterministic_predicates": {
+    "passed": [
+      "g09b_p02",
+      "g09b_p03",
+      "g09b_p01",
+      "g09b_p04",
+      "g09b_p05",
+      "g09b_p05b",
+      "g09b_p06",
+      "g09b_p07",
+      "g09b_p08",
+      "g09b_p09",
+      "g09b_p10",
+      "g09b_p11",
+      "g09b_p12",
+      "g09b_p13"
+    ],
+    "failed": []
+  },
+  "semantic_predicates": {
+    "passed": [],
+    "failed": []
+  },
+  "skipped_semantic": false,
+  "report_written_to": "C:\\Code\\proposal_demo\\proposal_orchestrator\\docs\\tier4_orchestration_state\\phase_outputs\\phase8_drafting_review\\gate_10b_result.json"
+}

@@ -1,0 +1,306 @@
+{
+  "report_id": "demo-candidate-blind-baseline_2026-10-01",
+  "report_kind": "phase8_block_and_blind_lane_readiness_validation",
+  "branch": "dev_graph_demo",
+  "milestone": "Dev Graph demo (instance two)",
+  "topic_code": "HORIZON-CL6-2027-01-BIODIV-01",
+  "authority": [
+    "CLAUDE.md §8.4 and §13.4 (no Phase 8 activity, including preparatory drafting, before the budget gate passes; absent budget artifacts are a blocking gate failure, not a hold state), §8.1 and §8.3 (the repository computes no lump-sum figure and invents none), §12.1 to §12.4 (reviewability, the four status categories, explicit gate failure on a missing mandatory input) and §15 (explicit failure over fabricated completion).",
+    "§17.1.4 and §17.6.3 are why no gate_result.json is written here: gate evaluation belongs to the scheduler and gate results to the gate evaluator.",
+    "§9.1 and §9.4 make this report and its decision record the durable form of what was found.",
+    "The ticket 'Candidate Part B and the blind baseline' in plans/dev_graph_demo_tickets.md supplies the four acceptance criteria. The blind lane is out-of-band QA (harness/HARNESS.md): advisory, never a runtime gate."
+  ],
+  "question_asked": "Does the demo reach a candidate Part B and a blind baseline: Phase 8 released or its blocking gate recorded; candidate version 1 imported as a document snapshot with passages linked by span; a blind report carrying the candidate hash, profile version and assessor pin; and the leakage guard confirming no historical-feedback item entered the package?",
+  "answer": "Four of four. Criterion 1 is met on its first branch: all six Phase 8 nodes are released and gate_12 passed 14 of 14 predicates. Criterion 2 is met: candidate version 1 is imported as a document snapshot with state 'imported' and its passages linked by span. Criterion 3 is met: the operator ran the assessor over the Max subscription and the report carries the candidate hash, the profile version and the assessor pin on its header and on each of its six cells, labelled scope 'complete'. Criterion 4 is met over the package the criterion names, which holds 151 items and so can carry the leak the guard looks for. The ticket closes. The grades themselves are advisory: two cells of six are a clean pass, and the single systematic reason the other four are not is F12, a traceability break between the candidate converter and the materialiser that no gate caught and the blind assessor did.",
+  "acceptance_criteria": [
+    {
+      "criterion": "Phase 8 reaches released, or its blocking gate is recorded.",
+      "disposition": "met on the first branch",
+      "evidence": "All six Phase 8 nodes are released under run id 'import uuid; print(uuid.uuid4())'. The operator dispatched n08a to n08f one at a time, and each exit gate was fixed offline before the next dispatch. The terminal gate, gate_12_constitutional_compliance, passed 8 of 8 deterministic predicates (g11_p01 to g11_p07, with g11_p05b) and 6 of 6 semantic predicates (g11_p08 to g11_p13); g11_uc01 and g11_uc02 are filtered out because BIODIV-01 is lump-sum. gate_12_result.json records the run. This is the first gate on this branch with semantic predicates bound, so the six Claude judges ran here and nowhere earlier. Tier 5 now holds three proposal sections, an assembled draft and a final export, and docs/tier4_orchestration_state/checkpoints/phase8_checkpoint.json is published. The second branch of this criterion, recorded on 1 October, no longer applies."
+    },
+    {
+      "criterion": "Candidate version 1 is a document snapshot with state imported, with passages linked by span.",
+      "disposition": "met, with the claim-identity rule this act had to add",
+      "evidence": "tools/build_part_b_candidate.py converted the three Phase 8 section artifacts into a candidate, and import_document wrote DEMO-BIODIV-2027_part_b@1101b2a653c543a4 under docs/tier4_orchestration_state/dev_graph/documents/ with state 'imported'. The demo snapshot now holds 267 nodes of 10 types (sha256:706fe54fd85ebda600d70b02c80ce6ca1e12e2697b373a45cf730ef03504e389), up from 116 of 7: one artifact_version, three passages and 147 claims arrived with the document. Each passage carries its span over the rendered document — excellence_section is 0 to 14445 — so the passages are linked by span and not by title. The seven declared sub-sections B.1.1 to B.3.2 are carried verbatim, which is what lets the RIA rubrics anchor. Two defects in the converter had to be fixed first; see F7 and F8.",
+      "status_if_run_later": "Unresolved until the operator runs the planner and Phase 8 is dispatched."
+    },
+    {
+      "criterion": "The blind report carries the candidate hash, profile version and assessor pin, and is labelled complete or partial.",
+      "disposition": "met; the report binds and labels correctly, and its grades are advisory",
+      "evidence": "The operator ran the subscription command on 2 October and the assessor graded all six cells. harness/blind_reports/blind_e518c50023ee_0001.json carries candidate_hash sha256:e518c50023ee3500ef0ed259d5117702feff660ed73d9459fcf3febc2952fdcf, profile_version sha256:736f1a53d0ca76e23cc3f4ed923dd9211f533ab78bb800b1889be253566807f2, and assessor_pin claude-sonnet-5@claude-cli-subscription@2026-10-02, and is labelled scope 'complete' with partial_coverage empty and missing_sections 0. All three bindings are repeated on each of the six cells, not only in the header, so a cell cannot be read apart from the candidate and assessor that produced it. The provenance log holds 18 entries, six cells at n=3, every one on the same pin. The F9 fix held in the live run: all six packs report status 'complete' at token_budget 32768, estimating 2430 to 6565 tokens, so the cap that would have truncated five of the six and predetermined every grade is gone. The grades discriminate rather than flatten: impact passes both cells at 0.780 and 0.797, excellence fails both at 0.350 and 0.547, implementation fails both at 0.323 and 0.283. Two of six cells are a clean pass. Those grades are advisory and never run-blocking."
+    },
+    {
+      "criterion": "The leakage guard confirms no historical-feedback item entered the package.",
+      "disposition": "met over the candidate version 1 package",
+      "evidence": "assert_no_leakage ran over the package the criterion names: sha256:46b79e6f03e979436fc01a4a706978ead0b3152e2bae9c55bcbcefe92b955ab3, built by build_blind_evidence around DEMO-BIODIV-2027_part_b@1101b2a653c543a4 under the blind_pre_evaluation view at the lane's default budget of 200000, against snapshot sha256:706fe54fd85ebda600d70b02c80ce6ca1e12e2697b373a45cf730ef03504e389. It holds 151 items — one artifact_version, three passages and 147 claims — and it is clean: no item of type assessment, finding or change_request, and no item carrying any of HISTORICAL_FEEDBACK_TAGS. This is the pass F6 said the earlier one was not: a historical-feedback tag rides on a document's passages, claims and commitments, and this package carries two of those three types. Commitments are still zero, so F6's commitment half stays open. The package is complete at any budget from 68835 up, bisected against the builder. The 1 October evidence for this criterion counted 36 package directories and 6 blind ones; 18 of those directories, 3 of them blind, were a superseded snapshot's and are still on disk. See F8."
+    }
+  ],
+  "the_esr_intake": {
+    "record": "docs/tier4_orchestration_state/dev_graph/intake/demo-biodiv-2027-part-b-v1.json",
+    "intake_id": "demo-biodiv-2027-part-b-v1",
+    "document_id": "DEMO-BIODIV-2027_part_b",
+    "call_id": "HORIZON-CL6-2027-01",
+    "esr_availability": "not_applicable",
+    "prior_submission": false,
+    "permitted_purpose": "blind_pre_evaluation",
+    "esr_reference": null,
+    "why_not_applicable": "The demo is a demonstration, not a submission. Nothing was submitted, so no Evaluation Summary Report exists and none can. not_applicable states that, where unavailable would state that a report exists and was not obtained. The intake module declares availability and never infers it, so the field had to be set explicitly: prior_submission false on its own would have stored unknown.",
+    "why_it_is_written_now": "Writing the intake is not Phase 8 activity. §13.4 covers the Phase 8 substeps — drafting, assembly, evaluator review, revision — and this is an out-of-band dev-graph record of what is known about an ESR. It fixes the document identity the eventual import must use, which is what makes that import checkable rather than negotiable. The builder never reads the intake directory, so the demo snapshot id is unchanged at sha256:93b18297a8703157e77e08d1a3c97abd240f752b63b711ca0b3037f6141bd836. Candidate version 1 moved it on 2 October, from that id to sha256:706fe54fd85ebda600d70b02c80ce6ca1e12e2697b373a45cf730ef03504e389, because importing a document adds an artifact_version node, three passages and 147 claims. The intake record is still not a graph record and still moves nothing.",
+    "cost_of_writing_it_early": "An intake record is immutable. If Phase 8 later produces Part B under a document id other than DEMO-BIODIV-2027_part_b, this record is wrong and a new intake id is required. The id follows the demo project label the snapshot summary already carries, which is the only project identity this branch has: the acronym in Tier 3 is Unresolved."
+  },
+  "the_gate": {
+    "gate_id": "gate_09_budget_consistency",
+    "evaluated_at": "n07_budget_gate exit",
+    "mandatory": true,
+    "bypass_prohibited": true,
+    "absent_artifacts_behavior": "blocking_gate_failure",
+    "budget_regime": "lump_sum",
+    "blocking_predicate": "When this report was written: g08_p02 (dir_non_empty over docs/integrations/lump_sum_budget_planner/received/). Now: g08_p03 (dir_non_empty over validation/) and g08_p08 (non_empty_json over budget_gate_assessment.json). Ticket A authored a fictional response under the recorded override, so the four predicates that read received/ pass. The gate still fails, and the frozen set below is unchanged.",
+    "blocking_edges": [
+      "e07_to_08a"
+    ],
+    "frozen_nodes": [
+      "n08a_excellence_drafting",
+      "n08b_impact_drafting",
+      "n08c_implementation_drafting",
+      "n08d_assembly",
+      "n08e_evaluator_review",
+      "n08f_revision"
+    ],
+    "human_step_outstanding": "The operator dispatches Phase 7, whose node writes the validation artifact and budget_gate_assessment.json. Until gate_09 passes, the gate's failure is the correct output and no Phase 8 substep may begin. The planner run this report named is no longer the outstanding step: no planner exists for this repository, and a fictional response stands in its place under docs/tier4_orchestration_state/decision_log/demo-fictional-budget-override_2026-10-01.json."
+  },
+  "what_was_checked_and_how": [
+    "The Phase 8 block: the gate_09 predicates run directly as pure functions over the real repository, with no node dispatched and no gate result written. The frozen set is read from runner.run_context.PHASE_8_NODE_IDS and the hard-block gate from runner.dag_scheduler._HARD_BLOCK_GATE, then cross-checked against the manifest gate_registry entry and its blocking_edges.",
+    "The absence of a candidate: runner.dev_graph.documents.read_document_records over the real repository, and harness.blind_assessment.resolve_document over the real demo snapshot built by build_snapshot.",
+    "The leakage guard: each stored package under docs/tier4_orchestration_state/dev_graph/packages/ is rebuilt as a Package from its manifest.json and package.json, filtered to view blind_pre_evaluation, and passed to assert_no_leakage. All 6 pass. The guard is also shown to fire on a planted item, so a pass is not a vacuous pass.",
+    "The document-route defect: a synthetic RIA-shaped document carrying the three profile-required section ids is imported into a copy of tests/fixtures/dev_graph_synthetic under tmp_path, blind evidence is built under the real harness/profiles/ria_default.json, and assess_candidate is called with a stub assessor. It raises EvidencePackError naming the missing anchor. Nothing is written into docs/ by this check.",
+    "The intake record: written through runner.dev_graph.intake.record_esr_intake, re-read through read_esr_intake, and shown immutable — the same content again is a no-op, and different content under the same id is refused.",
+    "Phase 8: the node states in the run manifest and the predicate lists in gate_10a to gate_12 result files, read as written by the gate evaluator. No gate was re-evaluated here (section 17.1.4, 17.6.3).",
+    "The candidate: tools/build_part_b_candidate.py over the three real section artifacts, then runner.dev_graph.import_document into docs/, then build_snapshot to confirm the artifact_version, passage and claim nodes and the passage spans.",
+    "The blind package: harness.blind_assessment.build_blind_evidence over the real repository, which runs assert_no_leakage before it materialises a byte. The smallest complete budget was bisected against the builder, not estimated.",
+    "The assessor's inputs, without the assessor: load_candidate for the scope and the candidate hash, load_profile_bundle for the profile version, and build_pack_for for every rubric and section pair, which is where the anchor map is read.",
+    "Anonymity: py -3.10 -m runner.leakage_scan over 350 files in Tier 3, Tier 4, Tier 5 and the vault, this report and its decision record included. The count was 242 when this report was written and moved when the change-scenario ticket added its Tier 4 records; the scan was re-run over all 261 and reports no new leak. It moved again to 263 when subticket A added its decision record and validation report; the scan was re-run over all 263 and reports no new leak. It moved to 315 when subticket B enacted a change scenario on the world (change records, archived record versions, stored snapshots, advisory plans, a third package generation, a refreeze entry and its own two records); the scan was re-run over all 315 and reports no new leak. It moved to 322 when the synthetic-rerun demonstration added its two records, a rerun record and two shadow comparisons, and the demo report added its two records; the scan was re-run over all 322 and reports no new leak. It moved again to 324 on 2026-10-04 when PE-01 of the MSCA-DN pre-evaluation added the fidelity register (Tier 3) and its decision record (Tier 4); the scan was re-run over all 324 and reports no new leak. It moved again to 326 on 2026-10-04 when PE-02 added its decision record and validation report (Tier 4); the scan was re-run over all 326 and reports no new leak. It moved again to 328 on 2026-10-04 when PE-03 added its decision record and validation report (Tier 4), and PE-04 its decision record (Tier 4); the scan was re-run over all 329 and reports no new leak. It moved again to 330 on 2026-10-05 when PE-05 added its decision record (Tier 4); the scan was re-run over all 330 and reports no new leak. It moved again to 331 on 2026-10-05 when PE-06 added its decision record (Tier 4); the scan was re-run over all 331 and reports no new leak. It moved again to 336 on 2026-10-05 when PE-07 added its decision record, its audit report and the three materialised candidate sections the report binds to (Tier 4); the scan was re-run over all 336 and reports no new leak. It moved to 338 on 2026-10-06 when the resolved-fixes revision added its fidelity register (Tier 3) and decision record (Tier 4); it moved again to 350 on 2026-10-07 when the PE-06 freeze and PE-07 audit of the resolved-fixes revision were committed (six Tier 4 records) and PE-08 added its ESR record, dispositions, comparison, revision priorities and decision record (five Tier 4 records); the scan was re-run over all 350 and reports no new leak."
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocking for the blind lane's guarded route",
+      "finding": "The dev-graph document route cannot feed either real instrument profile. materialise_candidate writes one sub-section per passage and gives it the section's own id; the RIA rubrics anchor on B.1.1, B.1.2, B.2.1, B.2.2, B.3.1 and B.3.2, and the MSCA-PF rubrics on 1.1 to 3.2. build_evidence_pack fails closed on the missing anchor. The only profile the route can serve is one whose rubric anchors equal its section ids, which describes the synthetic syn_graph profile in tests/harness/test_blind_leakage.py and no shipped profile.",
+      "why_it_was_not_caught_before": "The document route's tests use the synthetic profile, where anchor and section id coincide. The RIA and MSCA-PF profile tests use the directory route with a candidate built from the rubric anchors. No test crossed the two. This is what handoff stage 7 was for.",
+      "disposition": "FIXED by ticket B on 2026-10-01. A document section carries an optional sub_sections list; the builder copies it onto the passage node and materialise_candidate emits it instead of synthesising one. The field is optional and an empty list normalises to absent, so no record's content_version moves. The anchor map still fails closed: a document declaring no sub-section, or declaring fewer than the profile anchors on, still raises. Proved by tests/harness/test_blind_document_subsections.py (22 tests).",
+      "fix_shape": "Either a document record declares its sub-sections and materialise_candidate preserves them, or the profile declares how a section's passage maps onto its anchors. The first keeps the anchor map fail-closed and puts the structure where the drafter already knows it; the second changes no document schema. The choice is not this ticket's to make: it changes what a document snapshot is."
+    },
+    {
+      "id": "F2",
+      "severity": "coupled consequence of F1",
+      "finding": "An ESR intake can be stamped on a blind report only through the document route: _check_intake refuses an intake when the candidate is a directory, because a directory names no document. While F1 stands, the demo's not_applicable availability cannot reach any RIA blind report, so criteria 3 and 4 cannot be satisfied by the same report.",
+      "disposition": "FIXED with F1 by ticket B. An ESR intake now stamps onto a report produced through the document route, and demo-biodiv-2027-part-b-v1 is the record it was proved with.",
+      "fix_shape": "None of its own. Fixing F1 resolves it."
+    },
+    {
+      "id": "F3",
+      "severity": "schema gap",
+      "finding": "record_esr_intake requires a submission_id matching a plain-identifier pattern, with no way to declare that no submission exists. The demo was never submitted and never will be, so the record carries the sentinel NOT_SUBMITTED. The sentinel is a declaration of absence, not an invented identifier, and cannot be mistaken for a submission number.",
+      "disposition": "recorded unfixed; a Milestone 2 ticket",
+      "fix_shape": "Make submission_id optional when esr_availability is not_applicable, or add a declared absence value. Either way it stays declared and never inferred, which is the module's existing rule."
+    },
+    {
+      "id": "F4",
+      "severity": "none; the recorded state",
+      "finding": "Phase 8 has produced nothing, so there is no candidate version 1. This is the gate working, not a defect. The outstanding step is the operator's: run the external planner and place the response in received/.",
+      "disposition": "correct behaviour; recorded"
+    },
+    {
+      "id": "F6",
+      "severity": "weakens criterion 4's evidence",
+      "finding": "The demo world's 6 blind packages hold no passage, claim or commitment item: the item types are task 50, participant 22, work_package 6, source 4 and deliverable 2. The builder derives those three types from document records, and the demo has none. A historical-feedback tag is stamped on a document's passages, claims and commitments, so no item in these packages could carry one. assert_no_leakage passing over them is correct and tells a reader nothing about whether a real Part B package would be clean.",
+      "disposition": "recorded; it is why criterion 4's box stays open",
+      "fix_shape": "None at the code level. The check becomes meaningful when a document record exists, which is criterion 2."
+    },
+    {
+      "id": "F5",
+      "severity": "observation",
+      "finding": "The demo's 6 blind packages are all labelled incomplete under the budget of 3000 that ticket 8 used. assert_no_leakage is indifferent to completeness, but build_blind_evidence refuses an incomplete package outright, so the budget a real Part B assessment needs is higher than the one the snapshot ticket demonstrated with. Ticket 8 recorded 5.4k to 21.9k for the mandatory set, and the blind lane's own default package budget is 200000.",
+      "disposition": "recorded; no change made, because no real package is built yet"
+    },
+    {
+      "id": "F7",
+      "finding": "The candidate builder had no mapping for an 'assumed' claim, so it refused the real Part B outright. CLAUDE.md section 12.2 defines four status categories and the builder's EVIDENCE_STRENGTH_BY_STATUS covered three. The omission is not an oversight in the lookup: the graph has no evidence_strength that yields Assumed, because Assumed is declared rather than evidenced. normalise_candidate admits exactly one override for this — 'only Assumed over Unresolved may be declared' — mirroring the flip assumption_applier makes. Carrying an assumed claim on strength alone would have landed it as Unresolved and silently discarded the operator declaration. The demo's Part B carries 85 such claims out of 180.",
+      "disposition": "FIXED. The builder maps 'assumed' to the 'unconfirmed' strength and declares 'Assumed' alongside it, through DECLARED_STATUS_BY_STATUS. Every other status is still derived by the graph. The declaration survives into the blind assessor's ledger: 11, 17 and 24 assumed claims reach the three materialised sections."
+    },
+    {
+      "id": "F8",
+      "finding": "Two counting defects, found by converting a real Part B. First, a Tier 5 claim_id is a declaration key, not an occurrence id. All three sections assert project_duration, and the section assembler concatenates the per-sub-section ledgers without deduplicating, so one declaration arrives up to six times in one section with an identical status and summary. 180 ledger entries carry 122 distinct ids. A graph claim node belongs to one section and its id is unique across the document, so the identity is the pair. Second, the demo dev-graph builder never prunes: a snapshot shift leaves the previous generation's package directories on disk, so 72 directories now hold 18 current packages: the 36 of the 1 October reading, the 18 that candidate version 1's snapshot added, and the 18 that subticket B's enacted change added on 2 October. The 1 October evidence for criterion 4 counted 36 directories and 6 blind packages, of which 18 and 3 belonged to a superseded snapshot.",
+      "disposition": "The first half is FIXED: the builder scopes each claim id to its section, collapses an exact repeat, and refuses a repeat that disagrees rather than picking a side (section 12.3). 180 entries become 147 claims. The second half is recorded unfixed and offered as a Milestone 2 candidate: pruning a superseded generation deletes records that cannot be rebuilt, which is the operator's call and not this act's."
+    },
+    {
+      "id": "F9",
+      "finding": "One provider's free-tier rate limit was deciding how much of the Part B the assessor is allowed to read. MAX_PACK_TOKEN_BUDGET was defined as GROQ_TPM_LIMIT - DEFAULT_JUDGE_MAX_TOKENS - RUBRIC_PROMPT_ALLOWANCE = 6000 - 2048 - 900 = 3052, and build_evidence_pack refused any larger budget outright. Measured over the six candidate packs at the shipped default of 3000, that cap drops 111 of 266 relevant items and truncates every single cell; the implementation workplan cell loses 32 of its 53. The rubric system prompt then tells the assessor that a pack marked insufficient_context means 'you must not return passed: true'. Every grade in the report was therefore predetermined before any model read anything, and the report would have measured the rate limit rather than the proposal. The number is a property of the assessor's transport, not of the proposal or of the harness.",
+      "disposition": "FIXED. The ceiling is now a parameter, max_token_budget, threaded through build_evidence_pack, build_pack_for, grade_expectation and assess_candidate. It still defaults to MAX_PACK_TOKEN_BUDGET, so every existing caller and the whole Groq lane are byte-for-byte unchanged; a transport with no per-minute token ceiling passes None, and then the operator's --budget alone governs. Lifting the ceiling does not lift the floor: a budget that is still too small reports insufficient_context exactly as before, and is never silently stretched to make a pack fit. The smallest budget at which all six candidate packs complete is 10501, bisected rather than estimated; UNCAPPED_DEFAULT_PACK_TOKEN_BUDGET is 32768, a chosen constant whose basis is that measurement plus roughly threefold headroom."
+    },
+    {
+      "id": "F10",
+      "finding": "A rejected API key printed a traceback instead of failing closed. blind_assessment's main converts a closed set of errors to exit code 2 with one readable line, and no transport error was in that set, so the 401 propagated out of assess_candidate through runpy and the operator read a twelve-frame stack trace for a configuration problem. The module docstring describes the command as fail-closed throughout.",
+      "disposition": "FIXED. A transport failure on either transport now prints one line and returns exit 2, like every other fail-closed condition. The check is lazy, so importing the command still pulls in neither transport, and it re-raises anything that is not a transport error rather than swallowing it. SubscriptionJudgeError was additionally made a JudgeError so a mismatched assessor pin lands in the same path."
+    },
+    {
+      "id": "F11",
+      "finding": "Three real-data probes in tests/harness/test_evidence_pack.py (TestRealSections) fail on this branch, and they failed before this act. They read docs/tier5_deliverables/proposal_sections/ with the harness default rubrics, whose anchors are the MSCA-PF spelling '1.1', while Phase 8 wrote RIA sections declaring 'B.1.1' and 'B.1.2'. The anchor map fails closed, which is correct behaviour meeting a probe that hardcodes one instrument's spelling. The same mismatch is the F1 that ticket B fixed for the document route; the direct-section route still carries it in its test fixtures.",
+      "disposition": "OPEN, and out of this ticket's scope. A Milestone 2 candidate: the probe should resolve its anchors from the profile that matches the sections on disk, rather than assuming MSCA-PF. Recorded here so the three failures are not read as a regression from this act."
+    },
+    {
+      "id": "F12",
+      "finding": "Every claim reaches the assessor with no source. All 147 claims in the candidate carry source_ref '', including the 90 declared 'confirmed', and the assessor named this in all six cells unprompted: 'every ledger entry carries an empty source_ref'. Upstream the field is intact. The three Tier 5 sections hold 180 claim_statuses entries and not one is blank; excellence_section's first is docs/tier3_project_instantiation/call_binding/selected_call.json. The break is a seam between two components that are each correct alone. tools/build_part_b_candidate.py::_claims maps claim_id, status and claim_summary onto the graph's claim shape and does not carry source_ref; its docstring explains, correctly, that it leaves verified_span absent because inventing offsets would defeat the claim verifier. harness/blind_assessment.py::materialise_candidate then derives source_ref from verified_span['id'] alone, which is the one field the converter deliberately never writes, so it resolves to ''. The harness is faithful throughout: evidence_pack renders the field verbatim as 'source_ref=' and the assessor judged what it was shown. Under CLAUDE.md 12.2 a 'confirmed' claim is one directly evidenced by a named source in Tier 1-3; in the candidate the name is gone, so the candidate understates its own traceability against a Tier 5 state that has it.",
+      "disposition": "OPEN, and out of this ticket's scope. The criterion asks what the report binds and how it is labelled, and the report binds and labels correctly. A Milestone 2 candidate, and the first finding on this branch produced by the blind assessor rather than by a deterministic check: no gate caught it, because every component passed its own contract. The fix is to carry the Tier 5 source_ref through the converter into the graph claim, and to have materialise_candidate prefer it over the absent verified_span rather than fall back to ''. Until then, every grounding judgment in a blind report on this route is made against a blank field and understates the candidate."
+    },
+    {
+      "id": "F13",
+      "finding": "The two implementation cells score lowest, at 0.323 and 0.283, and the assessor's reasoning is that the load-bearing figures are not grounded: every person-month in Tables 3.1a and 3.1f reads 'not agreed' or 'TBD', the resources are deferred to a future lump-sum response, the risk register is flagged assumed, and all twelve partner_participation entries are assumed. That is not a defect in the draft. It is the demo's Tier 3 being almost entirely Assumed by construction, which ticket 4 recorded and 13.8 required the sections to concede, and the sections do concede it, in the prose the assessor quotes back: 'Every partner's participation is an operator assumption'.",
+      "disposition": "NOT A DEFECT, recorded so the scores are not read as one. The blind assessor priced an all-Assumed Tier 3 at roughly 0.3 on implementation and the drafts told it so plainly, which is the lane working. A real project would close these by confirming the consortium and receiving the budget; the fictional one cannot and must not."
+    }
+  ],
+  "status_summary": {
+    "Confirmed": [
+      "received/ and validation/ are empty, so g08_p02 and g08_p03 fail.",
+      "No gate_result.json exists for Phase 7; phases 1 to 6 each have one.",
+      "Phase 8 has written no file, and Tier 5 holds only .gitkeep.",
+      "No document record exists, and the demo snapshot holds no artifact_version node.",
+      "All 6 blind packages in the demo world pass assert_no_leakage.",
+      "The document route raises EvidencePackError on the RIA profile's first anchor.",
+      "The 6 blind packages hold 0 passage, 0 claim and 0 commitment items.",
+      "The ESR intake record is written, re-readable and immutable.",
+      "The leakage scan reports no new leak over 164 files.",
+      "All six Phase 8 nodes are released and gate_12 passed 14 of 14 predicates, deterministic and semantic.",
+      "Candidate version 1 is imported as DEMO-BIODIV-2027_part_b@1101b2a653c543a4 with state 'imported'.",
+      "The blind package around candidate version 1 holds 151 items and passes the leakage guard.",
+      "The blind report binds candidate hash, profile version and assessor pin on its header and on all six cells, labelled scope 'complete'.",
+      "All six evidence packs report status 'complete' in the live run; the Groq-derived ceiling no longer truncates any cell.",
+      "All 147 candidate claims carry an empty source_ref; all 180 Tier 5 claim_statuses entries carry a real one."
+    ],
+    "Inferred": [
+      "The MSCA-PF profile is subject to the same F1 mismatch. Its anchors are 1.1 to 3.2 against section ids excellence_section, impact_section and implementation_section, which cannot match. The failure path is the one RIA takes, but it was not run."
+    ],
+    "Assumed": [
+      "DEMO-BIODIV-2027_part_b is the document id the eventual Part B import will use. The demo has no acronym — Tier 3 records it Unresolved — so the id is built from the project label in the dev-graph snapshot summary."
+    ],
+    "Unresolved": [
+      "Every budget figure for the demo. No response has been received, so none exists in any status.",
+      "Criterion 2, candidate version 1, until the operator runs the planner and Phase 8 is dispatched.",
+      "Criterion 3, the blind report, until F1 is fixed as well.",
+      "Criterion 4 as stated, until a package exists around candidate version 1.",
+      "The blind report itself: the pinned assessor has not run, so no candidate hash, profile version or assessor pin is recorded in a report on disk."
+    ]
+  },
+  "recorded_in": [
+    "docs/tier4_orchestration_state/dev_graph/intake/demo-biodiv-2027-part-b-v1.json",
+    "docs/tier4_orchestration_state/decision_log/demo-candidate-blind-baseline_2026-10-01.json",
+    "tests/test_demo_candidate_blind_baseline.py",
+    "plans/dev_graph_demo_tickets.md"
+  ],
+  "authored_by": "Implementation of the ticket 'Candidate Part B and the blind baseline'. No runner phase was dispatched. The runtime made no Claude invocation. No gate result was written.",
+  "note": "Three of the four criteria are not met, and this report says so rather than narrowing the criteria to fit. §15 prefers an explicit failure to a fabricated completion. One block is a human step the ticket always depended on. The other is a defect in the lane the ticket was written to exercise, and it would have failed the criterion even with Part B in hand.",
+  "amended": {
+    "date": "2026-10-01",
+    "by": "Ticket A, plans/tickets_budget_and_blind_lane.md",
+    "authority": "CLAUDE.md §9.1: docs/ is the durable record, so a record that would now mislead a reader about the branch's state is amended rather than left standing. What was checked is preserved verbatim; what is no longer true is marked here.",
+    "what_changed": "received/ is no longer empty. One fictional budget response was authored by hand under an operator override of §8.1, §8.3 and §17.6.7, by the §1 in-session route, recorded at docs/tier4_orchestration_state/decision_log/demo-fictional-budget-override_2026-10-01.json. No planner produced it and none exists for this repository. The file is docs/integrations/lump_sum_budget_planner/received/budget_response_FICTIONAL_demo_2026-10-01.json.",
+    "what_did_not_change": "gate_09 has still not passed, and the categorical Phase 8 block of §8.4 and §13.4 stands. validation/ is still empty and no budget_gate_assessment.json exists. Criterion 1 of this ticket therefore keeps its disposition, and criteria 2, 3 and 4 keep theirs. Criterion 2 remains blocked upstream, though the block it waits on has narrowed from an absent response to an undispatched Phase 7.",
+    "affects": [
+      "the_gate.blocking_predicate and the_gate.human_step_outstanding",
+      "the anonymity line's scanned-file count, 164 to 165, for the override record added to Tier 4. The scan reports no new leak. docs/integrations/ is outside its scope, so the response itself is checked by tests/test_demo_fictional_budget_override.py instead."
+    ]
+  },
+  "amended_again": [
+    {
+      "date": "2026-10-01",
+      "by": "Ticket B, plans/tickets_budget_and_blind_lane.md",
+      "what_changed": "F1 and F2 are fixed, so their dispositions no longer read 'recorded unfixed'. Criterion 3 is no longer blocked by a defect. It now waits only on a Part B, which Phase 8 produces once the operator dispatches Phase 7 and Phase 8.",
+      "what_did_not_change": "Criterion 3's disposition stays 'not met': there is still no candidate version 1 to grade. What changed is the reason — a defect became a wait. Criteria 2 and 4 are untouched, and D5's judgement that a demo ticket should not settle the fix stands: ticket B settled it, not this ticket."
+    },
+    {
+      "date": "2026-10-01",
+      "by": "The operator's second Phase 7 dispatch, after commit 67794f3",
+      "authority": "CLAUDE.md §9.1 and §17.6.3. The gate result is the gate evaluator's own artifact and is the only admissible record that gate_09 passed. What this report checked is preserved verbatim above; what is no longer true is marked here.",
+      "what_changed": "gate_09_budget_consistency reached pass, 9 of 9 deterministic predicates, recorded at docs/tier4_orchestration_state/phase_outputs/phase7_budget_gate/gate_result.json and evaluated at 2026-10-01T18:52:57Z under run id 'import uuid; print(uuid.uuid4())'. n07_budget_gate is released. The six Phase 8 nodes moved from hard_block_upstream to pending, and n08a, n08b and n08c are dispatchable. The categorical Phase 8 block of §8.4 and §13.4 is satisfied, not suspended: it was always conditional on the gate, and the gate has now passed on the fictional response authored under the operator override.",
+      "which_confirmed_lines_this_supersedes": [
+        "'received/ and validation/ are empty, so g08_p02 and g08_p03 fail.' Both directories are now populated and both predicates pass. validation/ holds budget_validation_response.json, written by the budget-interface-validation skill, not by hand.",
+        "'No gate_result.json exists for Phase 7; phases 1 to 6 each have one.' Seven phases now have one.",
+        "'The document route raises EvidencePackError on the RIA profile's first anchor.' Superseded earlier by ticket B, which fixed F1.",
+        "'The leakage scan reports no new leak over 164 files.' The scan now covers 169 files and still reports no new leak, with the same 11 recorded pre-existing leaks."
+      ],
+      "what_did_not_change": "Criteria 2, 3 and 4 are still not met, and Phase 8 has still written nothing. Tier 5 holds only its placeholders. What changed is the nature of the wait: all three now wait on a Phase 8 dispatch alone, with no constitutional block and no known defect in front of them. Criterion 1's disposition moves from its second branch to its first only when Phase 8 reaches released; until then it stands as recorded, with the gate now recorded as passing rather than blocking.",
+      "affects": [
+        "acceptance_criteria[0].evidence, which describes received/ as empty and names the test class TestThePhase8BlockIsRecorded. That class is now TestThePhase8BlockIsLifted in tests/test_demo_candidate_blind_baseline.py.",
+        "the_gate.blocking_predicate and the_gate.human_step_outstanding, both now discharged.",
+        "status_summary.Confirmed, per the list above."
+      ],
+      "what_the_gate_still_cannot_see": "That every figure it validated is fictional. g08_p05 and g08_p06 count identifiers, g08_p04 declares no type for lump_sum (G3), and no predicate compares a figure against a planner's. A passing gate_09 on this branch certifies structural consistency, not budgetary truth."
+    },
+    {
+      "date": "2026-10-01",
+      "why": "The first Phase 8 dispatch of this instantiation, --node 8a, failed before any Claude call: the RIA entry in the Tier 2A section schema registry bound no sub-section to a criterion, so the drafting resolver found nothing to draft. The fix and the two findings it surfaced are recorded in decision record demo-phase8-criterion-binding_2026-10-01.json, which is itself a Tier 4 file inside the scan.",
+      "what_changed_here": "The leakage scan count rises from 170 to 171 files. The scan was re-run: no new leak, and the 11 recorded pre-existing leaks in the 22 September purge record are unchanged.",
+      "what_it_means_for_the_criteria": "Criterion 1 is unaffected: Phase 8 reaching a recorded blocking state is what this dispatch produced, and the block is now lifted at the registry layer. Criteria 2, 3 and 4 still wait on the operator completing 8a to 8c, which the fix makes reachable. The dispatch also corrected the Part B candidate builder, which expected an implementation criterion string the runner has never written and would have refused every valid n08c artifact."
+    },
+    {
+      "date": "2026-10-02",
+      "by": "Finishing the dev graph demo; this ticket's own criteria 1, 2 and 4.",
+      "what_changed": "The operator dispatched n08a to n08f and every Phase 8 node released, which lifts criterion 1 onto its first branch. Candidate version 1 was then built, imported and packaged, which closes criteria 2 and 4. Criterion 3 is narrowed from a defect to one unrun command. F7 and F8 are new, both found by converting a real Part B rather than a fixture.",
+      "what_did_not_change": "F3 and F5 stand as recorded. F6's commitment half stays open: no Tier 5 field carries a commitment in the shape the graph wants, so the package still holds zero. F4 is unchanged. The directory route still cannot stamp an intake."
+    }
+  ],
+  "amended_a_third_time": {
+    "date": "2026-10-02",
+    "by": "assistant, at the operator's instruction",
+    "what_changed": "The operator ran the outstanding command and Groq rejected the key (HTTP 401). Rather than rotate it, the operator chose the Max subscription, so the assessor transport became selectable: --transport claude-cli reaches the local claude CLI through an injected judge backend, which is the seam Judge documents for callers that wire their own transport. Rehearsing that lane end to end surfaced F9, the evidence-pack ceiling derived from Groq's rate limit, which had predetermined every grade; the ceiling is now the transport's to declare. F10 records that the 401 printed a traceback instead of failing closed, now fixed. F11 records three pre-existing real-data probe failures so they are not read as a regression. Criterion 3's evidence was rewritten around what the operator's own run proved.",
+    "what_did_not_change": "Criteria 1, 2 and 4 and their evidence. The candidate, its hash, the snapshot, the profile version and the package are all identical: this act changed how the assessor is reached and how much of the pack it may read, not what is assessed. The Groq lane is unchanged, down to the default ceiling and the pin in .env.harness, which was not edited. No runner phase was dispatched and no gate result written."
+  },
+  "amended_a_fourth_time": {
+    "date": "2026-10-02",
+    "what_changed": "The operator ran the subscription assessor and criterion 3 closed, so the ticket closes at four of four. The run also produced the first finding on this branch that only a blind assessor could have produced: F12, every claim reaching the judge with an empty source_ref because the converter does not carry the Tier 5 field and the materialiser reads only the verified_span the converter deliberately omits. F13 records that the low implementation scores are the demo's all-Assumed Tier 3 priced honestly, not a defect in the drafting.",
+    "verified_how": "Read from the report and the artifacts, not from the run's console. The three bindings were compared against the recorded candidate hash and profile version and found identical, and checked on all six cells. Pack status was read per cell. F12 was not taken from the assessor's word: the 147 candidate claims were counted blank directly, the 180 Tier 5 entries were counted non-blank directly, and the two functions at the seam were read. No node was dispatched and no assessor call was spent in verifying any of this."
+  },
+  "amended_a_fifth_time": {
+    "date": "2026-10-02",
+    "by": "Ticket 'Change scenarios and shadow comparison', plans/dev_graph_demo_tickets.md",
+    "authority": "CLAUDE.md §9.1: docs/ is the durable record, so a stated number that a later ticket moved is corrected in place rather than left to mislead a reader. The correction records both counts and what moved between them.",
+    "what_changed": "The leakage-scan file count in what_was_checked_and_how moved from 242 to 261. The change-scenario ticket added its Tier 4 records — seven scenario records, eight advisory plans, an index, run_records.json, a decision record and a validation report — and the scan covers Tier 4. The scan was re-run over all 261 files on 2026-10-02 and reports no new leak; the eleven recorded pre-existing leaks in the 22 September purge record are unchanged.",
+    "what_did_not_change": "Nothing else in this report. The four criteria, their dispositions, the twelve findings and the status summary all stand. No scan result changed: the branch was clean of new leaks at 242 files and is clean at 261."
+  },
+  "amended_a_sixth_time": {
+    "date": "2026-10-02",
+    "by": "Subticket B of the ticket 'Change scenarios and shadow comparison', which enacted deliverable_month_moves on the world through the change recorder.",
+    "what_changed": "The live snapshot moved off sha256:706fe54f… to sha256:68c0a8b7…, so every id and count this report states now describes the snapshot the baseline was taken over, which the enactment archived under docs/tier4_orchestration_state/dev_graph/snapshots/ and which the report's tests read from there. F8's directory count is re-derived at 72 for 18 current packages, a third generation beside the first two. The Anonymity line is re-derived at 315 files, no new leak.",
+    "what_did_not_change": "The four criteria, their dispositions, the findings and the status summary. The blind package the criterion-4 evidence names was built over sha256:706fe54f… and still is: its tests rebuild it over a sandbox at that snapshot. Candidate version 1 is unchanged and remains the only candidate version; version 2 is subticket C's."
+  },
+  "amended_a_seventh_time": {
+    "date": "2026-10-03",
+    "by": "The ticket 'Demo report'.",
+    "what_changed": "The pinned leakage-scan file count in what_was_checked_and_how moved from 315 to 322: five Tier 4 files from the synthetic-rerun demonstration of 2026-10-02 and two from the demo report. tests/test_demo_candidate_blind_baseline.py re-derives the count and was red until this amendment. Nothing else in this report changes."
+  },
+  "amended_an_eighth_time": {
+    "date": "2026-10-04",
+    "by": "Ticket PE-01 of plans/msca_dn_pre_evaluation_spec.md.",
+    "what_changed": "The pinned leakage-scan file count in what_was_checked_and_how moved from 322 to 324: the MSCA-DN fidelity register in Tier 3 and the PE-01 decision record in Tier 4. tests/test_demo_candidate_blind_baseline.py re-derives the count and was red until this amendment. Nothing else in this report changes."
+  },
+  "amended_a_ninth_time": {
+    "date": "2026-10-04",
+    "by": "Ticket PE-02 of plans/msca_dn_pre_evaluation_spec.md.",
+    "what_changed": "The pinned leakage-scan file count in what_was_checked_and_how moved from 324 to 326: the PE-02 decision record and validation report in Tier 4. tests/test_demo_candidate_blind_baseline.py re-derives the count and was red until this amendment. Nothing else in this report changes."
+  },
+  "amended_a_tenth_time": {
+    "date": "2026-10-04",
+    "by": "Ticket PE-03 of plans/msca_dn_pre_evaluation_spec.md.",
+    "what_changed": "The pinned leakage-scan file count in what_was_checked_and_how moved from 326 to 328: the PE-03 decision record and validation report in Tier 4. tests/test_demo_candidate_blind_baseline.py re-derives the count and was red until this amendment. Nothing else in this report changes."
+  },
+  "amended_an_eleventh_time": {
+    "date": "2026-10-04",
+    "by": "Ticket PE-04 of plans/msca_dn_pre_evaluation_spec.md.",
+    "what_changed": "The pinned leakage-scan file count in what_was_checked_and_how moved from 328 to 329: the PE-04 decision record in Tier 4. tests/test_demo_candidate_blind_baseline.py re-derives the count and was red until this amendment. Nothing else in this report changes."
+  },
+  "amended_a_twelfth_time": {
+    "date": "2026-10-05",
+    "by": "Ticket PE-05 of plans/msca_dn_pre_evaluation_spec.md.",
+    "what_changed": "The pinned leakage-scan file count in what_was_checked_and_how moved from 329 to 330: the PE-05 decision record in Tier 4. tests/test_demo_candidate_blind_baseline.py re-derives the count and was red until this amendment. Nothing else in this report changes."
+  }
+}

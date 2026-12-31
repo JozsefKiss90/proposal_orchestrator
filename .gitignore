@@ -13,6 +13,9 @@ docs/tier4_orchestration_state/graph_compile/
 # regenerable Tier-4 state projected into any vault. The owned folder skeleton is
 # tracked; the generated PGS-*.md mirror nodes are not.
 **/18_phase_gate_state/PGS-*.md
+# Blind-assessment response checkpoints: raw assessor responses kept so a
+# failed run can be resumed instead of redrawn. Runtime state, never a report.
+.harness/
 .claude/skill_diag/
 .claude/semantic_diag/
 .claude/runs/
@@ -31,6 +34,8 @@ build/
 
 # Virtual environments
 .venv/
+# cfn-lint toolchain for deploy/aws (ticket R3), kept apart from the test environment
+.venv-lint/
 venv/
 env/
 
@@ -56,7 +61,16 @@ Thumbs.db
 
 orchestrator-image.tar
 orchestrator-deploy.tar.gz
-# E5f run-local checkpoint (pickle scratch; durable records are the report,
-# the baseline, and the provenance JSONL)
-harness/rubric_reports/rubric_run_checkpoint.pkl
-harness/rubric_reports/rubric_run_checkpoint.pkl.tmp
+
+# Understand-Anything knowledge graph (keep the graph, drop the scratch)
+.ua/intermediate/
+.ua/diff-overlay.json
+
+# Word lock files (left behind while a .rtf/.docx is open in Word)
+~$*
+
+# Harness transport credentials (never commit)
+.env.harness
+
+# Overhaul suite outputs stay untracked (handoff 2026-11-11 §3)
+.scratch/overhaul-2026-11/suite-*.txt

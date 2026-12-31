@@ -1,0 +1,528 @@
+{
+  "schema_id": "orch.phase6.implementation_architecture.v1",
+  "run_id": "import uuid; print(uuid.uuid4())",
+  "governance_matrix": [
+    {
+      "body_name": "General Assembly",
+      "composition": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12"
+      ],
+      "decision_scope": "Strategic direction, approval of project plans and their major revisions, budget reallocation between partners, consortium membership changes, and resolution of matters escalated from the management board.",
+      "meeting_frequency": "Annual, with extraordinary sessions convened on request of the coordinator or any partner.",
+      "escalation_path": "This is the final internal decision body. Matters the Project Management Board cannot resolve are escalated here. Decisions that engage Grant Agreement or Consortium Agreement obligations are routed through the coordinator and handled under the consortium agreement.",
+      "source_basis": [
+        "docs/tier1_normative_framework/extracted/governance_principles.json: consortium_agreement_guidance, escalation_path_constraint",
+        "docs/tier3_project_instantiation/consortium/partners.json: twelve-partner consortium P01-P12",
+        "docs/tier3_project_instantiation/consortium/roles.json: coordinator P01"
+      ],
+      "assumption_note": "Meeting frequency not specified in Tier 3 and not prescribed in Tier 1 extracted; selected as a project-operational assumption. The body name is a project-operational choice, since governance_principles.json records no_prescribed_governance_body_names: true."
+    },
+    {
+      "body_name": "Project Management Board",
+      "composition": [
+        "P01",
+        "P02",
+        "P03",
+        "P05",
+        "P09",
+        "P10",
+        "P12"
+      ],
+      "decision_scope": "Operational management, cross-work-package coordination, timeline and critical-path monitoring, risk monitoring, and quality management. Composition is the coordinator and the seven work package leads.",
+      "meeting_frequency": "Quarterly, aligned with reporting and deliverable milestones.",
+      "escalation_path": "Task and work package issues are raised by work package leads to this board. Issues the board cannot resolve are escalated to the General Assembly. This is a project governance route, not a programme rule.",
+      "source_basis": [
+        "docs/tier3_project_instantiation/consortium/roles.json: coordinator and management roles",
+        "docs/tier4_orchestration_state/phase_outputs/phase3_wp_design/wp_structure.json: work_packages[].lead_partner, partner_role_matrix",
+        "docs/tier1_normative_framework/extracted/governance_principles.json: escalation_path_constraint"
+      ],
+      "assumption_note": "Meeting frequency not specified in Tier 3 and not prescribed in Tier 1 extracted; selected as a project-operational assumption. Body name is a project-operational choice per no_prescribed_governance_body_names: true."
+    },
+    {
+      "body_name": "Data, Interoperability and Standards Committee",
+      "composition": [
+        "P10",
+        "P02",
+        "P09",
+        "P12",
+        "P04"
+      ],
+      "decision_scope": "Metadata profile, occurrence/habitat/typology crosswalks, FAIR publication decisions, open science and EOSC/Common Data Spaces linkage, and contributions to standards bodies.",
+      "meeting_frequency": "Bimonthly during the protocol and crosswalk work, adjusted to demonstration-case schedules.",
+      "escalation_path": "Cross-cutting interoperability decisions that affect budget or timeline are escalated to the Project Management Board. This is a project governance route consistent with the Tier 1 implementation provisions.",
+      "source_basis": [
+        "docs/tier3_project_instantiation/consortium/roles.json: data_management_and_interoperability_lead P10, coordination_interfaces",
+        "docs/tier4_orchestration_state/phase_outputs/phase3_wp_design/wp_structure.json: WP3 tasks and leads",
+        "docs/tier2b_topic_and_call_sources/extracted/call_constraints.json: CC-07",
+        "docs/tier2b_topic_and_call_sources/extracted/scope_requirements.json: SR-04",
+        "docs/tier1_normative_framework/extracted/governance_principles.json: grant_agreement_implementation_articles"
+      ],
+      "assumption_note": "Meeting frequency not specified in Tier 3 and not prescribed in Tier 1 extracted; selected as a project-operational assumption. Body name is a project-operational choice per no_prescribed_governance_body_names: true."
+    }
+  ],
+  "management_roles": [
+    {
+      "role_id": "MR-COORD",
+      "role_name": "Coordinator",
+      "assigned_to": "P01",
+      "responsibilities": [
+        "Legal and financial coordination of the consortium",
+        "Consortium governance and the interface to the granting authority",
+        "Chairing the General Assembly and the Project Management Board"
+      ]
+    },
+    {
+      "role_id": "MR-SCITECH",
+      "role_name": "Scientific and technical coordinator",
+      "assigned_to": "P02",
+      "responsibilities": [
+        "Owns the observation chain from in-situ measurement through aerial survey to satellite earth observation",
+        "Sensor harmonisation the integration rests on"
+      ]
+    },
+    {
+      "role_id": "MR-DATA",
+      "role_name": "Data management and interoperability lead",
+      "assigned_to": "P10",
+      "responsibilities": [
+        "Data management plan and shared metadata profile",
+        "Standard crosswalks and publication of occurrence and habitat data",
+        "Chairing the Data, Interoperability and Standards Committee"
+      ]
+    },
+    {
+      "role_id": "MR-OMICS",
+      "role_name": "Omics integration lead",
+      "assigned_to": "P09",
+      "responsibilities": [
+        "Integrates genomic, transcriptomic and environmental DNA layers into the harmonisation workflow",
+        "Owns the omics metadata standard"
+      ]
+    },
+    {
+      "role_id": "MR-ANALYTICS",
+      "role_name": "Analytics and prediction lead",
+      "assigned_to": "P12",
+      "responsibilities": [
+        "Habitat and ecosystem classification and scaling to European coverage",
+        "Biodiversity trend prediction with stated uncertainty"
+      ]
+    },
+    {
+      "role_id": "MR-DEMO-TERR",
+      "role_name": "Demonstration case lead, terrestrial",
+      "assigned_to": "P03",
+      "responsibilities": [
+        "Runs the agricultural and grassland demonstration case",
+        "Converts the field archive into documented training and validation sets"
+      ]
+    },
+    {
+      "role_id": "MR-DEMO-FRESH",
+      "role_name": "Demonstration case lead, freshwater",
+      "assigned_to": "P07",
+      "responsibilities": [
+        "Runs the freshwater demonstration case",
+        "Runs the floodplain and riparian ecotone observations"
+      ]
+    },
+    {
+      "role_id": "MR-DEMO-MARINE",
+      "role_name": "Demonstration case lead, marine",
+      "assigned_to": "P08",
+      "responsibilities": [
+        "Runs the coastal and transitional-waters demonstration case",
+        "Runs the marine habitat mapping"
+      ]
+    },
+    {
+      "role_id": "MR-SOFTWARE",
+      "role_name": "Software and reproducibility lead",
+      "assigned_to": "P04",
+      "responsibilities": [
+        "Processing pipelines and provenance tracking",
+        "Reproducible inference across the demonstration cases"
+      ]
+    },
+    {
+      "role_id": "MR-EXPLOIT",
+      "role_name": "Exploitation and uptake lead",
+      "assigned_to": "P05",
+      "responsibilities": [
+        "Carries the biodiversity indicators into farm-management tools",
+        "Runs the uptake channel into the agricultural sector"
+      ]
+    },
+    {
+      "role_id": "MR-POLICY",
+      "role_name": "Policy and stakeholder lead",
+      "assigned_to": "P11",
+      "responsibilities": [
+        "Translates reporting requirements into data needs",
+        "Analyses the pressures the demonstration cases address",
+        "Runs stakeholder engagement"
+      ]
+    },
+    {
+      "role_id": "MR-PROTOCOL",
+      "role_name": "Protocol transfer lead",
+      "assigned_to": "P06",
+      "responsibilities": [
+        "Transfers the measurement protocols to a second production context and a second country"
+      ]
+    },
+    {
+      "role_id": "WPL-WP1",
+      "role_name": "Work package lead, WP1 Coordination, governance and the interoperability interface",
+      "assigned_to": "P01",
+      "responsibilities": [
+        "Leads WP1 objectives, tasks and deliverables",
+        "Consistent with wp_structure.json lead_partner for WP1"
+      ]
+    },
+    {
+      "role_id": "WPL-WP2",
+      "role_name": "Work package lead, WP2 Knowledge gaps, data needs and the integration architecture",
+      "assigned_to": "P02",
+      "responsibilities": [
+        "Leads WP2 objectives, tasks and deliverables",
+        "Consistent with wp_structure.json lead_partner for WP2"
+      ]
+    },
+    {
+      "role_id": "WPL-WP3",
+      "role_name": "Work package lead, WP3 Joint protocols, metadata and interoperability crosswalks",
+      "assigned_to": "P10",
+      "responsibilities": [
+        "Leads WP3 objectives, tasks and deliverables",
+        "Consistent with wp_structure.json lead_partner for WP3"
+      ]
+    },
+    {
+      "role_id": "WPL-WP4",
+      "role_name": "Work package lead, WP4 Demonstration and verification cases along the pressure gradient",
+      "assigned_to": "P03",
+      "responsibilities": [
+        "Leads WP4 objectives, tasks and deliverables",
+        "Consistent with wp_structure.json lead_partner for WP4"
+      ]
+    },
+    {
+      "role_id": "WPL-WP5",
+      "role_name": "Work package lead, WP5 The omics and molecular observation layer",
+      "assigned_to": "P09",
+      "responsibilities": [
+        "Leads WP5 objectives, tasks and deliverables",
+        "Consistent with wp_structure.json lead_partner for WP5"
+      ]
+    },
+    {
+      "role_id": "WPL-WP6",
+      "role_name": "Work package lead, WP6 Training resources, habitat mapping and trend prediction",
+      "assigned_to": "P12",
+      "responsibilities": [
+        "Leads WP6 objectives, tasks and deliverables",
+        "Consistent with wp_structure.json lead_partner for WP6"
+      ]
+    },
+    {
+      "role_id": "WPL-WP7",
+      "role_name": "Work package lead, WP7 Policy uptake, sectoral mainstreaming and exploitation",
+      "assigned_to": "P05",
+      "responsibilities": [
+        "Leads WP7 objectives, tasks and deliverables",
+        "Consistent with wp_structure.json lead_partner for WP7"
+      ]
+    }
+  ],
+  "risk_register": [
+    {
+      "risk_id": "R01",
+      "description": "The freshwater realm rests on one partner whose participation is unconfirmed",
+      "category": "organisational",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "Identify a second freshwater partner before the grant agreement. If P07 does not join, the freshwater case is withdrawn and the second scope requirement is answered in two realms, not three. That is a scope change, not a delay, and the proposal states it rather than absorbing it. [Affects: WP4 (Demonstration and verification cases along the pressure gradient), WP5 (The omics and molecular observation layer)]",
+      "responsible_partner": "P01"
+    },
+    {
+      "risk_id": "R02",
+      "description": "The marine realm rests on one partner whose participation is unconfirmed",
+      "category": "organisational",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "As R01. Losing P08 also removes the marine occurrence-record contribution of the cooperation duty, which P10 then carries alone for the terrestrial and freshwater records only. [Affects: WP4 (Demonstration and verification cases along the pressure gradient), WP3 (Joint protocols, metadata and interoperability crosswalks)]",
+      "responsible_partner": "P01"
+    },
+    {
+      "risk_id": "R03",
+      "description": "The consortium's geography is thin for a topic asking for use cases across Member States and Associated Countries",
+      "category": "external",
+      "likelihood": "high",
+      "impact": "medium",
+      "mitigation": "Ten of twelve partners sit in three country slots and five in C1. The composition condition survives losing any one gap partner, but the geographic spread the scope asks for does not. Broaden the user network and the stakeholder work across more countries before submission. [Affects: WP4 (Demonstration and verification cases along the pressure gradient), WP7 (Policy uptake, sectoral mainstreaming and exploitation)]",
+      "responsible_partner": "P01"
+    },
+    {
+      "risk_id": "R04",
+      "description": "The composition condition is met only under assumption",
+      "category": "external",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "Every partner that adds a third country is fictional and Assumed. Confirm at least three independent beneficiaries in three countries, one of them in a Member State, before submission. The Joint Research Centre place is counted towards nothing. [Affects: WP1 (Coordination, governance and the interoperability interface)]",
+      "responsible_partner": "P01"
+    },
+    {
+      "risk_id": "R05",
+      "description": "No methodology vault backs the concept, so the mechanisms are design intent rather than source-grounded claims",
+      "category": "other",
+      "likelihood": "high",
+      "impact": "medium",
+      "mitigation": "Author the methodology before drafting Part B, so the Excellence section is lifted from evidence rather than from intent. Until then every mechanism claim carries Assumed and the drafting phases must not upgrade it. [Affects: WP2 (Knowledge gaps, data needs and the integration architecture), WP6 (Training resources, habitat mapping and trend prediction)]",
+      "responsible_partner": "P02"
+    },
+    {
+      "risk_id": "R06",
+      "description": "A joint protocol is agreed late, and a campaign runs under a protocol that changes afterwards",
+      "category": "technical",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "Milestone MS2 gates every campaign at M16. A campaign may not start before the protocol is delivered and adopted in writing by the partner running it. A protocol change after MS2 is a revision with its own record, not an edit. [Affects: WP3 (Joint protocols, metadata and interoperability crosswalks), WP4 (Demonstration and verification cases along the pressure gradient), WP5 (The omics and molecular observation layer)]",
+      "responsible_partner": "P10"
+    },
+    {
+      "risk_id": "R07",
+      "description": "The crosswalk between occurrence, habitat and ecosystem classifications does not resolve for some habitats",
+      "category": "technical",
+      "likelihood": "high",
+      "impact": "medium",
+      "mitigation": "Report the unresolved labels rather than forcing a mapping. An unresolvable habitat is a finding the standards bodies need, and the contribution task exists to carry it to them. [Affects: WP3 (Joint protocols, metadata and interoperability crosswalks)]",
+      "responsible_partner": "P10"
+    },
+    {
+      "risk_id": "R08",
+      "description": "Environmental DNA reference libraries are incomplete for the taxa the cases need",
+      "category": "technical",
+      "likelihood": "high",
+      "impact": "medium",
+      "mitigation": "Build reference sequences for the gap taxa inside the project, and report the share of reads that remained unassigned. An unassigned share is a result, not a failure, provided it is measured. [Affects: WP5 (The omics and molecular observation layer)]",
+      "responsible_partner": "P09"
+    },
+    {
+      "risk_id": "R09",
+      "description": "A field season is lost to weather, access or permitting in one of the three cases",
+      "category": "organisational",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "Each campaign spans several annual cycles inside its window, so one lost season does not end a case. Secure site access and permits before the campaign starts, as part of the case selection dossier. [Affects: WP4 (Demonstration and verification cases along the pressure gradient)]",
+      "responsible_partner": "P03"
+    },
+    {
+      "risk_id": "R10",
+      "description": "The classification models learn the site rather than the biology",
+      "category": "technical",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "The split protocol is fixed in T6.2 before any model is trained, and site, season and treatment travel together into one fold. Benchmarks are reported under the declared split and under no other. [Affects: WP6 (Training resources, habitat mapping and trend prediction)]",
+      "responsible_partner": "P01"
+    },
+    {
+      "risk_id": "R11",
+      "description": "Practitioners do not act on the indicators the decision surface delivers",
+      "category": "other",
+      "likelihood": "medium",
+      "impact": "medium",
+      "mitigation": "The usability evaluation asks whether a holding could act, not whether it liked the tool. A negative result is reported, because an indicator nobody acts on is the project's finding about the indicator. [Affects: WP7 (Policy uptake, sectoral mainstreaming and exploitation)]",
+      "responsible_partner": "P05"
+    },
+    {
+      "risk_id": "R12",
+      "description": "The budget arrives too late or inconsistent with the work package structure, and Phase 8 stays blocked",
+      "category": "organisational",
+      "likelihood": "medium",
+      "impact": "high",
+      "mitigation": "This is a lump-sum topic, so the repository computes no figure (CLAUDE.md §8.1). Prepare the budget request from the Phase 3, 4 and 6 outputs as soon as they are gated, and treat a missing response as a blocking gate failure rather than a hold state. [Affects: WP1 (Coordination, governance and the interoperability interface)]",
+      "responsible_partner": "P01"
+    },
+    {
+      "risk_id": "R13",
+      "description": "The satellite data the cases need is not available from the European programmes for a required band or revisit",
+      "category": "technical",
+      "likelihood": "low",
+      "impact": "medium",
+      "mitigation": "The eligibility condition requires the European programmes to be used, and permits other data in addition. Record every additional source and the reason the European data did not cover the need. [Affects: WP4 (Demonstration and verification cases along the pressure gradient), WP6 (Training resources, habitat mapping and trend prediction)]",
+      "responsible_partner": "P02"
+    }
+  ],
+  "ethics_assessment": {
+    "ethics_issues_identified": true,
+    "issues": [
+      {
+        "issue_id": "ETH-ENV",
+        "category": "Environment, health and safety",
+        "description": "Field campaigns in terrestrial, freshwater and marine ecosystems may touch protected areas, endangered species and ecotones. Proportionality of sampling and compliance with nature-protection legislation are assessed.",
+        "source_basis": [
+          "docs/tier1_normative_framework/extracted/implementation_constraints.json: ethics_appraisal_summary, civil_focus_constraint",
+          "docs/tier4_orchestration_state/phase_outputs/phase3_wp_design/wp_structure.json: WP4 tasks T4.1-T4.3, WP5 task T5.1"
+        ]
+      },
+      {
+        "issue_id": "ETH-DATA",
+        "category": "Personal data",
+        "description": "Stakeholder engagement and evaluation of farm-management tools with users may involve processing of personal data. Data-protection rules apply to collection, storage and further use.",
+        "source_basis": [
+          "docs/tier1_normative_framework/extracted/implementation_constraints.json: ethics_appraisal_summary",
+          "docs/tier4_orchestration_state/phase_outputs/phase3_wp_design/wp_structure.json: WP7 tasks T7.3, T7.5"
+        ]
+      },
+      {
+        "issue_id": "ETH-AI",
+        "category": "Artificial intelligence",
+        "description": "AI-assisted habitat and ecosystem classification and biodiversity trend prediction are screened for human-rights and values concerns and for how they are addressed, per the ethics appraisal.",
+        "source_basis": [
+          "docs/tier1_normative_framework/extracted/implementation_constraints.json: ethics_appraisal_summary",
+          "docs/tier4_orchestration_state/phase_outputs/phase3_wp_design/wp_structure.json: WP6 tasks T6.3-T6.5"
+        ]
+      },
+      {
+        "issue_id": "ETH-BIO",
+        "category": "Biological material and environmental DNA",
+        "description": "Environmental DNA sampling, metabarcoding and reference-library work are screened for biological-material handling and associated data-governance implications.",
+        "source_basis": [
+          "docs/tier1_normative_framework/extracted/implementation_constraints.json: ethics_appraisal_summary",
+          "docs/tier4_orchestration_state/phase_outputs/phase3_wp_design/wp_structure.json: WP5 tasks T5.1-T5.2"
+        ]
+      }
+    ],
+    "self_assessment_statement": "The consortium completes an ethics self-assessment as part of the application, as required by the Tier 1 implementation constraints. The project focuses exclusively on civil applications. Field campaigns in terrestrial, freshwater and marine ecosystems may touch protected areas and species, so environmental ethics and the relevant legislation are assessed. Environmental DNA sampling and omics work are screened for biological-material and data-handling implications. AI-based habitat mapping and biodiversity trend prediction are screened for human-rights and values concerns under the ethics appraisal. Personal data arising from stakeholder engagement and farm-management tool evaluation are processed under data-protection rules. Integration of the gender dimension in research and innovation content follows the Tier 1 default rule that it is mandatory unless the topic explicitly states non-relevance. No Tier 2B exemption source is currently cited in this Phase 6 artifact; Phase 8 drafting must either add the relevant Tier 2B topic-source reference or keep the claim framed as pending call-specific confirmation. Partners that are public bodies, research organisations or higher education establishments in Member States and Associated Countries maintain a gender equality plan, per the Tier 1 eligibility rule.",
+    "ethics_review_status_basis": "The Tier 3 compliance_profile.json records ethics_review_required: true as a compliance flag derived during call binding; no Tier 2B extracted source path cites ethics review as a topic-specific mandate for this call. The self-assessment requirement itself is grounded in Tier 1 implementation_constraints.json (ethics_self_assessment_required).",
+    "gender_plan_basis": "The Tier 3 compliance_profile.json records gender_plan_required: true. This is grounded in Tier 1 implementation_constraints.json (gender_equality_plan_eligibility), not asserted as a call-specific mandate."
+  },
+  "instrument_sections_addressed": [
+    {
+      "section_id": "A.4",
+      "section_name": "Ethics and Security",
+      "status": "addressed"
+    },
+    {
+      "section_id": "B.3",
+      "section_name": "Quality and efficiency of the implementation",
+      "status": "partially_addressed"
+    },
+    {
+      "section_id": "B.3.1",
+      "section_name": "Work plan and resources",
+      "status": "partially_addressed"
+    },
+    {
+      "section_id": "B.3.2",
+      "section_name": "Capacity of participants and consortium as a whole",
+      "status": "addressed"
+    }
+  ],
+  "traceability_footer": {
+    "primary_sources": [
+      {
+        "tier": 1,
+        "source_path": "docs/tier1_normative_framework/extracted/governance_principles.json",
+        "relevant_fields": [
+          "no_prescribed_governance_body_names",
+          "no_prescribed_meeting_frequency",
+          "consortium_agreement_guidance",
+          "grant_agreement_implementation_articles",
+          "escalation_path_constraint"
+        ]
+      },
+      {
+        "tier": 1,
+        "source_path": "docs/tier1_normative_framework/extracted/implementation_constraints.json",
+        "relevant_fields": [
+          "ethics_self_assessment_required",
+          "ethics_appraisal_summary",
+          "gender_equality_plan_eligibility",
+          "gender_management_balance_guidance",
+          "gender_dimension_in_content",
+          "civil_focus_constraint"
+        ]
+      },
+      {
+        "tier": 2,
+        "source_path": "docs/tier2a_instrument_schemas/extracted/section_schema_registry.json",
+        "relevant_fields": [
+          "instruments[].instrument_type=RIA",
+          "sections[].section_id",
+          "sections[].section_name",
+          "sections[].mandatory",
+          "sections[].section_type"
+        ]
+      },
+      {
+        "tier": 2,
+        "source_path": "docs/tier2b_topic_and_call_sources/extracted/scope_requirements.json",
+        "relevant_fields": [
+          "SR-04"
+        ]
+      },
+      {
+        "tier": 2,
+        "source_path": "docs/tier2b_topic_and_call_sources/extracted/call_constraints.json",
+        "relevant_fields": [
+          "CC-07"
+        ]
+      },
+      {
+        "tier": 3,
+        "source_path": "docs/tier3_project_instantiation/consortium/partners.json",
+        "relevant_fields": [
+          "partners[].partner_id",
+          "partners[].organisation_type",
+          "partners[].country_slot_class"
+        ]
+      },
+      {
+        "tier": 3,
+        "source_path": "docs/tier3_project_instantiation/consortium/roles.json",
+        "relevant_fields": [
+          "management_roles[]",
+          "coordination_interfaces[]"
+        ]
+      },
+      {
+        "tier": 3,
+        "source_path": "docs/tier3_project_instantiation/call_binding/compliance_profile.json",
+        "relevant_fields": [
+          "ethics_review_required",
+          "gender_plan_required",
+          "open_science_requirements"
+        ]
+      },
+      {
+        "tier": 3,
+        "source_path": "docs/tier3_project_instantiation/call_binding/selected_call.json",
+        "relevant_fields": [
+          "instrument_type"
+        ]
+      },
+      {
+        "tier": 4,
+        "source_path": "docs/tier4_orchestration_state/phase_outputs/phase3_wp_design/wp_structure.json",
+        "relevant_fields": [
+          "work_packages[].wp_id",
+          "work_packages[].lead_partner",
+          "partner_role_matrix[]"
+        ]
+      }
+    ]
+  }
+}

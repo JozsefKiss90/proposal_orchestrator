@@ -1,13 +1,19 @@
 {
+  "status": "success",
+  "outputs_written": [
+    "docs/tier2a_instrument_schemas/extracted/section_schema_registry.json"
+  ],
   "instruments": [
     {
       "instrument_type": "RIA",
       "evaluation_form_ref": "ef_he-ria-ia_en.pdf",
-      "evaluation_form_ref_assumption_note": "Assumed from application form filename naming convention (af_→ef_); evaluation_forms/ directory is not in the declared inputs for this skill invocation. Must be verified against actual evaluation_forms/ directory contents.",
+      "evaluation_form_ref_note": "Confirmed 2026-09-29 by the RIA coverage-check ticket. The field was previously Assumed from the af_→ef_ filename convention, with the note 'Must be verified against actual evaluation_forms/ directory contents.' It has now been verified: docs/tier2a_instrument_schemas/evaluation_forms/ria_ia/ef_he-ria-ia_en.pdf is stored, and its page 3 heading reads 'EVALUATION FORM (RIA IA)' with the running header 'EU Grants: Evaluation form (HE RIA and IA): V4.0 – 12.11.2025'. The file is registered in docs/index/document_registry.json with its sha256. The MSCA-PF entry's own reference is a separate field and remains Assumed.",
       "max_work_packages": null,
       "max_work_packages_note": "No maximum work package count stated in form. Form states: 'the number of work packages should be proportionate to the scale and complexity of the project.' Source: af_he-ria-ia_en.pdf Part B p.13 of 23.",
       "source_document": "af_he-ria-ia_en.pdf",
       "extracted_at": "2026-07-14T00:00:00Z",
+      "extraction_reconfirmed_at": "2026-10-01T00:00:00Z",
+      "extraction_reconfirmation_note": "Re-confirmed in this invocation (2026-10-01, resolved_instrument_type='RIA'). Declared inputs verified: application_forms/ directory non-empty (13 files across ria_ia/, msca/, erc/, csa/, cofund/); matching RIA form present at ria_ia/af_he-ria-ia_en.pdf. Title page (page 1) read this run: reads 'Horizon Europe Programme — Standard Application Form (HE RIA, IA)', Version 10.0 (22 January 2026) — matching the recorded form_version_combined. resolved_instrument_type='RIA' supplied by invoking agent context; instrument_type set to that canonical value (not filename-derived 'HE-RIA-IA'). Grant Agreement Annex guard applied to the document title/header, not only the filename: the title reads 'Standard Application Form' and contains no 'Annex', 'Grant Agreement', 'Model Grant Agreement', 'AGA', or 'Annotated Grant Agreement' markers — PASSES. Existing source-traceable RIA entry preserved on upsert; MSCA-PF entry left unchanged; every section carries source_document; all page_limit values null (no non-null page limit fabricated); mandatory:true values carry assumption_note. All constitutional constraints (Constraint 1 source_document traceability, Constraint 2 Annex guard, Constraint 3 page-limit/mandatory from template) satisfied.",
       "project_duration_months": null,
       "project_duration_months_note": "Not specified in application form template; varies by call. Duration field in Part A Section 1 is entered by applicant. Source: af_he-ria-ia_en.pdf Part A p.4 of 24.",
       "max_deliverable_count": null,
@@ -167,6 +173,7 @@
           "section_name": "Excellence",
           "mandatory": true,
           "section_type": "criterion_section",
+          "criterion": "Excellence",
           "page_limit": null,
           "source_document": "af_he-ria-ia_en.pdf",
           "field_requirements": [
@@ -182,6 +189,7 @@
           "section_name": "Objectives and ambition",
           "mandatory": true,
           "section_type": "proposal_section",
+          "criterion": "Excellence",
           "page_limit": null,
           "source_document": "af_he-ria-ia_en.pdf",
           "field_requirements": [
@@ -197,6 +205,7 @@
           "section_name": "Methodology",
           "mandatory": true,
           "section_type": "proposal_section",
+          "criterion": "Excellence",
           "page_limit": null,
           "source_document": "af_he-ria-ia_en.pdf",
           "field_requirements": [
@@ -215,6 +224,7 @@
           "section_name": "Impact",
           "mandatory": true,
           "section_type": "criterion_section",
+          "criterion": "Impact",
           "page_limit": null,
           "source_document": "af_he-ria-ia_en.pdf",
           "field_requirements": [
@@ -230,6 +240,7 @@
           "section_name": "Project's pathways towards impact",
           "mandatory": true,
           "section_type": "proposal_section",
+          "criterion": "Impact",
           "page_limit": null,
           "source_document": "af_he-ria-ia_en.pdf",
           "field_requirements": [
@@ -247,6 +258,7 @@
           "section_name": "Measures to maximise impact - Dissemination, exploitation and communication",
           "mandatory": true,
           "section_type": "proposal_section",
+          "criterion": "Impact",
           "page_limit": null,
           "source_document": "af_he-ria-ia_en.pdf",
           "field_requirements": [
@@ -265,6 +277,7 @@
           "section_name": "Summary",
           "mandatory": false,
           "section_type": "proposal_section",
+          "criterion": "Impact",
           "page_limit": null,
           "source_document": "af_he-ria-ia_en.pdf",
           "field_requirements": [
@@ -279,6 +292,7 @@
           "section_name": "Quality and efficiency of the implementation",
           "mandatory": true,
           "section_type": "criterion_section",
+          "criterion": "Implementation",
           "page_limit": null,
           "source_document": "af_he-ria-ia_en.pdf",
           "field_requirements": [
@@ -293,6 +307,7 @@
           "section_name": "Work plan and resources",
           "mandatory": true,
           "section_type": "implementation_section",
+          "criterion": "Implementation",
           "page_limit": null,
           "source_document": "af_he-ria-ia_en.pdf",
           "field_requirements": [
@@ -315,6 +330,7 @@
           "section_name": "Capacity of participants and consortium as a whole",
           "mandatory": true,
           "section_type": "proposal_section",
+          "criterion": "Implementation",
           "page_limit": null,
           "source_document": "af_he-ria-ia_en.pdf",
           "field_requirements": [
@@ -358,7 +374,7 @@
       "source_document_secondary": "af_he-msca-pf_en.pdf",
       "extracted_at": "2026-08-13T00:00:00Z",
       "extraction_reconfirmed_at": "2026-09-02T00:00:00Z",
-      "extraction_reconfirmation_note": "Re-confirmed in this invocation (run_id fab35320-47d8-46ee-aa8f-b5b17cc9d7e0, 2026-09-02). Declared inputs verified: application_forms/ directory non-empty (13 files); matching PF form present at msca/Tpl_Application Form (Part B) (HE MSCA PF).rtf and msca/af_he-msca-pf_en.pdf. resolved_instrument_type='MSCA-PF' supplied by invoking agent context; instrument_type set to that canonical value (not filename-derived). Grant Agreement Annex guard: filename 'Tpl_Application Form (Part B) (HE MSCA PF).rtf' contains no 'Annex', 'Grant Agreement', 'Model Grant Agreement', 'AGA', or 'Annotated Grant Agreement' markers — PASSES. Existing source-traceable MSCA-PF entry preserved on upsert; RIA entry left unchanged; every section carries source_document; all page_limit values null (no non-null page limit fabricated); mandatory:true values carry assumption_note. All constitutional constraints (Constraint 1 source_document traceability, Constraint 2 Annex guard, Constraint 3 page-limit/mandatory from template) satisfied.",
+      "extraction_reconfirmation_note": "Re-confirmed in this invocation (run_id fab35320-47d8-46ee-aa8f-b5b17cc9d7e0, 2026-09-02). Declared inputs verified: application_forms/ directory non-empty (13 files); matching PF form present at msca/Tpl_Application Form (Part B) (HE MSCA PF).rtf and msca/af_he-msca-pf_en.pdf. resolved_instrument_type='MSCA-PF' supplied by invoking agent context; instrument_type set to that canonical value (not filename-derived). Grant Agreement Annex guard: filename 'Tpl_Application Form (Part B) (HE MSCA PF).rtf' contains no 'Annex', 'Grant Agreement', 'Model Grant Agreement', 'AGA', or 'Annotated Grant Agreement' markers — PASSES. Existing source-traceable MSCA-PF entry preserved on upsert; RIA entry left unchanged; every section carries source_document; all page_limit values null (no non-null page limit fabricated); mandatory:true values carry assumption_note. All constitutional constraints (Constraint 1 source_document traceability, Constraint 2 Annex guard, Constraint 3 page-limit/mandatory from template) satisfied. This entry was NOT modified in the 2026-10-01 RIA invocation; it is preserved verbatim under upsert semantics (only the RIA entry was the upsert target).",
       "annex_guard_result": "PASS — filename 'Tpl_Application Form (Part B) (HE MSCA PF).rtf' contains no 'Annex', 'Grant Agreement', 'Model Grant Agreement', 'AGA', or 'Annotated Grant Agreement' markers. Constitutional constraint §13.1 satisfied.",
       "part_b_page_limit_hard": 10,
       "part_b_page_limit_hard_note": "Read from the PF Part B template (§10.6), NOT assumed. Full page-limit instruction: 'Sections 1, 2 and 3 together should not be longer than 10 pages. All tables, figures, references and any other element pertaining to these sections must be included as an integral part of these sections and are thus counted towards this page limit.' Applies to Part B-1 (Excellence + Impact + Implementation). Source: Tpl_Application Form (Part B) (HE MSCA PF).rtf, version 5.0 (27 March 2026), Part B-1 page-count marker.",

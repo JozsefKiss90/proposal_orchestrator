@@ -136,6 +136,27 @@ def _run_unit_cost_budget_deriver(run_id: str, repo_root: Path) -> list[Path]:
     return [written] if written is not None else []
 
 
+def _run_budget_request_composer(run_id: str, repo_root: Path) -> list[Path]:
+    """Adapter for the lump-sum budget request composer (§8.2).
+
+    Composes the structured budget request the operator hands to the external
+    Lump Sum Budget Planner, from the call binding, the Phase 3 WP structure,
+    the Phase 4 Gantt, the Phase 6 implementation architecture and the Tier 3
+    consortium.  Every effort and cost field carries the
+    ``requires_external_computation`` sentinel: the composer computes no
+    figure (§8.1, §8.3).  Closed by byte-equal replay — the request carries no
+    wall-clock field and its ``request_id`` derives from the call, not the run.
+
+    The composer returns ``None`` (writing nothing) for a declared non-lump-sum
+    instrument — the internal unit-cost derivation owns that budget — so the
+    adapter records no outputs in that case.
+    """
+    from runner.budget_request import derive_budget_request
+
+    written = derive_budget_request(run_id, repo_root)
+    return [written] if written is not None else []
+
+
 def _run_canonical_pack_deriver(run_id: str, repo_root: Path) -> list[Path]:
     """Adapter for the Phase-8 canonical reference pack deriver (ticket 10).
 
@@ -191,6 +212,106 @@ def _run_checkpoint_publisher(run_id: str, repo_root: Path) -> list[Path]:
     return [publish_checkpoint(run_id, repo_root)]
 
 
+def _run_dev_graph_snapshot_writer(run_id: str, repo_root: Path) -> list[Path]:
+    """Adapter for the dev-graph snapshot writer (Dev Graph milestone 1).
+
+    Builds the rebuildable graph index over the Tier 3 records (stable ids,
+    content-hash versions, closed typed relationships) and writes
+    ``docs/tier4_orchestration_state/dev_graph/snapshot.json``.  The snapshot
+    carries no run id and no wall-clock field, so it is closed by byte-equal
+    replay.  Fails closed (raises) on a dangling edge, a wrong endpoint type,
+    an unknown predicate, a duplicate id or a malformed record, naming the
+    offender.  Reads no scheduler state and evaluates no gate.
+    """
+    from runner.dev_graph.writer import run_snapshot_writer
+
+    return run_snapshot_writer(run_id, repo_root)
+
+
+def _run_dev_graph_package_manifest_writer(run_id: str, repo_root: Path) -> list[Path]:
+    """Adapter for the dev-graph evidence-package manifest writer.
+
+    Reads the operator request at
+    ``docs/tier4_orchestration_state/dev_graph/package_request.json``, builds
+    the snapshot, selects the evidence for the named task under the named
+    view policy and budget, and writes ``manifest.json`` and ``package.json``
+    under ``docs/tier4_orchestration_state/dev_graph/packages/<package id>/``.
+    Policy is applied before graph expansion; over-budget required evidence
+    yields an explicit ``incomplete`` status.  No run id and no wall-clock
+    field, so it is closed by byte-equal replay.  Fails closed (raises) on a
+    stale snapshot id, a stale policy version, an unknown view or a malformed
+    request.  Reads no scheduler state and evaluates no gate.
+    """
+    from runner.dev_graph.packages import run_package_manifest_writer
+
+    return run_package_manifest_writer(run_id, repo_root)
+
+
+def _run_dev_graph_impact_plan_writer(run_id: str, repo_root: Path) -> list[Path]:
+    """Adapter for the dev-graph shadow impact planner (advisory only).
+
+    Reads the operator request at
+    ``docs/tier4_orchestration_state/dev_graph/impact_request.json`` naming a
+    recorded change, loads the stored before and after snapshots and the
+    durable run records, and writes ``plan.json`` under
+    ``docs/tier4_orchestration_state/dev_graph/impact_plans/<plan id>/``:
+    the affected records, passages, evidence, artifacts and checks, each with
+    a reason path and one action (rerun, reuse-under-policy, reconsider).
+    No run id and no wall-clock field, so it is closed by byte-equal replay.
+    Fails closed (raises) on a missing or malformed snapshot, a missing
+    change record or malformed run records; it never narrows a plan.
+    Shadow mode: reads no scheduler state, writes no reuse metadata,
+    evaluates no gate.
+    """
+    from runner.dev_graph.impact import run_impact_plan_writer
+
+    return run_impact_plan_writer(run_id, repo_root)
+
+
+def _run_dev_graph_shadow_comparison_writer(run_id: str, repo_root: Path) -> list[Path]:
+    """Adapter for the dev-graph shadow comparison (advisory only).
+
+    Reads the operator request at
+    ``docs/tier4_orchestration_state/dev_graph/shadow_request.json`` naming
+    a stored advisory plan and a run, reads that run's manifest
+    ``reuse_decisions`` (a plain read), and writes ``comparison.json`` under
+    ``docs/tier4_orchestration_state/dev_graph/shadow_comparisons/<id>/``:
+    one diagnostic from agreed, planner_narrower, planner_broader with a
+    row per compared node. The component's run id does not enter the
+    artifact, so it is closed by byte-equal replay. Fails closed (raises)
+    on a missing or malformed plan, a plan that does not hash to its id, a
+    missing run manifest or an absent reuse decision. Shadow mode: nothing
+    consumes the diagnostic at runtime; it writes no reuse metadata and no
+    run manifest, evaluates no gate.
+    """
+    from runner.dev_graph.shadow import run_shadow_comparison_writer
+
+    return run_shadow_comparison_writer(run_id, repo_root)
+
+
+def _run_dev_graph_revision_record_writer(run_id: str, repo_root: Path) -> list[Path]:
+    """Adapter for the dev-graph revision record writer.
+
+    Reads the operator request at
+    ``docs/tier4_orchestration_state/dev_graph/revision_request.json``
+    (revision id, change id, revision contract, candidate path, superseded
+    snapshot id, evidence ids), loads the recorded change, checks its change
+    set against the contract (accepted, rejected naming the protected node,
+    or flagged for review), creates the new candidate version with
+    provenance only on ``accepted``, and writes
+    ``docs/tier4_orchestration_state/dev_graph/revisions/<revision id>.json``.
+    No run id and no wall-clock field, so it is closed by byte-equal replay;
+    a revision id is write-once.  Fails closed (raises) on a missing change
+    record, a malformed request or contract, an unknown predecessor or
+    evidence node, or a re-run that would write other content.  Never
+    approves an unresolved item, never mutates an assessment, reads no
+    scheduler state and evaluates no gate.
+    """
+    from runner.dev_graph.revisions import run_revision_record_writer
+
+    return run_revision_record_writer(run_id, repo_root)
+
+
 #: The authoritative registry of deterministic components, keyed by the
 #: component id used in the manifest ``deterministic_components`` binding.
 #: The section assemblers (one per Phase-8 criterion node) compose the
@@ -198,7 +319,15 @@ def _run_checkpoint_publisher(run_id: str, repo_root: Path) -> list[Path]:
 #: closed by the byte-equal replay check ``assembler(drafts) == section_json``.
 #: The unit-cost budget deriver (§8.1 / C1) computes the MSCA-style budget
 #: deterministically from published rates, closed by
-#: ``unit_cost_budget(months, rates, host_coeff) == figure``.  The
+#: ``unit_cost_budget(months, rates, host_coeff) == figure``.  Its lump-sum
+#: counterpart, the budget request composer (§8.2), computes no figure at all:
+#: it composes the structured request the operator hands to the external
+#: planner, from the call binding, Phases 3, 4 and 6 and the Tier 3 consortium,
+#: with every effort and cost field left as a sentinel.  The two never both
+#: write, because both ask one shared guard
+#: (``runner.instrument_profile.owns_budget_regime``) rather than each testing
+#: the call binding themselves; an unresolvable regime is owned by neither and
+#: ``gate_09`` then blocks on the missing artifact.  The
 #: assumption-appliers (β honesty layer, ticket 9) flip enumerated declared
 #: ``unresolved → assumed`` claims in the section drafts pre-assembly, closed by
 #: idempotent byte-equal replay.  The canonical-pack deriver (ticket 10)
@@ -222,9 +351,15 @@ COMPONENT_REGISTRY: dict[str, ComponentCallable] = {
     "impact_assumption_applier": _run_impact_assumption_applier,
     "implementation_assumption_applier": _run_implementation_assumption_applier,
     "unit_cost_budget_deriver": _run_unit_cost_budget_deriver,
+    "budget_request_composer": _run_budget_request_composer,
     "canonical_pack_deriver": _run_canonical_pack_deriver,
     "checkpoint_publisher": _run_checkpoint_publisher,
     "final_export_writer": _run_final_export_writer,
+    "dev_graph_snapshot_writer": _run_dev_graph_snapshot_writer,
+    "dev_graph_package_manifest_writer": _run_dev_graph_package_manifest_writer,
+    "dev_graph_impact_plan_writer": _run_dev_graph_impact_plan_writer,
+    "dev_graph_shadow_comparison_writer": _run_dev_graph_shadow_comparison_writer,
+    "dev_graph_revision_record_writer": _run_dev_graph_revision_record_writer,
 }
 
 

@@ -34,13 +34,13 @@ from harness.routing import (
 from harness.rubrics import build_pack_for, load_rubric_set, rubric_prompt_hash
 from harness.verdict import EVIDENCE_TYPE_INFERRED
 
+from harness.profile import default_profile
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
-RUBRIC_PATH = REPO_ROOT / "harness/rubrics_msca_pf.json"
-REGISTRY_PATH = (
-    REPO_ROOT
-    / "docs/tier2a_instrument_schemas/extracted/evaluator_expectation_registry.json"
-)
-SCORECARD_PATH = REPO_ROOT / "harness/evaluator_scorecard_msca_pf.json"
+PROFILE = default_profile(REPO_ROOT)
+RUBRIC_PATH = REPO_ROOT / PROFILE.rubric_set.path
+REGISTRY_PATH = REPO_ROOT / PROFILE.registry_path
+SCORECARD_PATH = REPO_ROOT / PROFILE.scorecard.path
 
 #: The in-run reviewer skill the E5c ticket names — the thing the grader must
 #: provably NOT be a second hat of.
@@ -79,7 +79,10 @@ def _fixture_section(tmp_path: Path) -> Path:
 def exc_obj_rubric():
     return (
         load_rubric_set(
-            RUBRIC_PATH, registry_path=REGISTRY_PATH, scorecard_path=SCORECARD_PATH
+            RUBRIC_PATH,
+            registry_path=REGISTRY_PATH,
+            scorecard_path=SCORECARD_PATH,
+            profile=PROFILE,
         )
         .by_key()["exc-obj"]
     )
@@ -320,7 +323,7 @@ class TestIndependence:
 
     def test_judge_default_transport_rejects_the_drafter_transport(self, monkeypatch):
         # Transport axis: the in-run skill speaks claude_cli; the judge's
-        # default backend refuses to.
+        # openai-compatible route refuses to.
         from runner.transport.capabilities import CAPABILITIES_REGISTRY
         from runner.transport.config import ProviderConfig
 
@@ -334,9 +337,10 @@ class TestIndependence:
         monkeypatch.setattr(
             "runner.transport.config.resolve_provider_config", lambda: claude_cfg
         )
-        judge = Judge(JudgeConfig(model="fake-judge", version="pin-1"))
+        from harness.judge_factory import ROUTE_OPENAI_COMPATIBLE, build_judge
+
         with pytest.raises(JudgeIndependenceError, match="OpenAI-compatible"):
-            judge.raw_invoke("s", "u")
+            build_judge(ROUTE_OPENAI_COMPATIBLE, JudgeConfig(model="fake-judge", version="pin-1"))
 
     def test_coverage_module_never_imports_the_drafter_stack(self):
         # Static source check (same mechanism as test_boundary.py): the grader

@@ -1,0 +1,122 @@
+{
+  "record_type": "decision_record",
+  "id": "msca-dn-red-reduction-lane_2026-11-20",
+  "date": "2026-11-20",
+  "branch": "harness_overhaul",
+  "base_commit": "78154bd2",
+  "milestone": "MSCA-DN 2026 resubmission, RED lane: reducing the semi-final Part B to the page limit",
+  "ticket": "R0 of .scratch/overhaul-2026-11/handoff-partB-reduction-2026-11-20.md (copy at docs/infrastructure_security/handoff-partB-reduction-2026-11-20.md), section 5.",
+  "authority": "Operator instruction, in session on 2026-11-20. D1 is a named override under CLAUDE.md section 1 and section 3, priority 1. It applies to the RED lane only. It amends no constitutional rule (section 14), closes no gate and changes no code pin.",
+  "review_state": "operator_decided",
+  "decided_by": "The operator, in session on 2026-11-20, answering the six questions of handoff section 5, two open design points of handoff section 7, and one working rule (D9). The agent wrote the limits and gaps.",
+  "decision": "The RED lane may start. It marks a dated copy of the human semi-final 2026 Part B with highlights and one Word comment per decision, and proposes formatting changes with measured savings. It removes and rewrites nothing. The content step uses the model on the private host (R5a).",
+  "rules": [
+    {
+      "id": "D1",
+      "rule": "Named override, for the RED lane only, of CLAUDE.md sections 8.4 and 13.4: AI-assisted reduction suggestions on the human 2026 Part B draft may be made outside the DAG before the budget gate.",
+      "declared_status": "Confirmed",
+      "basis": "Operator, in session, 2026-11-20 ('Yes, RED lane only')."
+    },
+    {
+      "id": "D2",
+      "rule": "Processing authority: the semi-final draft and the new partner files of 2026-11-19, which hold personal data, may be processed by the model on the private endpoint for this lane. The operator states that the partners agreed.",
+      "declared_status": "Confirmed",
+      "basis": "Operator, in session, 2026-11-20 ('Yes, partners agreed')."
+    },
+    {
+      "id": "D3",
+      "rule": "AWS: the spend limit is raised and the host may be started. The content step is R5a (model on the private host), not R5b. V16 waits for the final 30-page draft.",
+      "declared_status": "Confirmed",
+      "basis": "Operator, in session, 2026-11-20. Not yet verified on the account: no start since SB_T4_stop3 is recorded (see G1)."
+    },
+    {
+      "id": "D4",
+      "rule": "Scope: sections 1 to 3 of Part B only (30-page limit). The rest of B1 and Part B2 is not marked.",
+      "declared_status": "Confirmed",
+      "basis": "Operator, in session, 2026-11-20."
+    },
+    {
+      "id": "D5",
+      "rule": "Base copy and way back: a dated copy of the draft, its sha256 recorded, is marked and placed beside the working file. A human merges the marks into the working file. The working file is never written.",
+      "declared_status": "Confirmed",
+      "basis": "Operator, in session, 2026-11-20."
+    },
+    {
+      "id": "D6",
+      "rule": "Legend: red highlight = remove; yellow = shorten; bright green = replace with the shorter text given in the comment; turquoise = move to a table or figure.",
+      "declared_status": "Confirmed",
+      "basis": "Operator, in session, 2026-11-20 (proposed legend accepted)."
+    },
+    {
+      "id": "D7",
+      "rule": "Tracked changes in the draft are read in the accept-all view: insertions count, tracked deletions do not. Existing comments are left in place.",
+      "declared_status": "Confirmed",
+      "basis": "Operator, in session, 2026-11-20 (open design point of handoff section 7)."
+    },
+    {
+      "id": "D8",
+      "rule": "Comment author shown in Word: 'RED lane', initials 'RED'.",
+      "declared_status": "Confirmed",
+      "basis": "Operator, in session, 2026-11-20 (open design point of handoff section 7)."
+    },
+    {
+      "id": "D9",
+      "rule": "No step sheet, script or repository file of this lane writes the private path. Scripts and step sheets take it from a variable the operator sets. The agent gives the filled command in chat only.",
+      "declared_status": "Confirmed",
+      "basis": "Operator, in session, 2026-11-20, after the operator hook refused a record that named the path."
+    },
+    {
+      "id": "D10",
+      "rule": "R1 found table text at 9, 8.5 and 10 pt (finding docx_table_text_below_11pt). Form p.5 sets 11 pt as the minimum, tables included. R2 counts raising all table text to 11 pt as a cost, measured in Word on a copy, and the 30-page budget absorbs it.",
+      "declared_status": "Confirmed",
+      "basis": "Operator, in session, 2026-11-20, on RED_R1_remeasure-2.txt."
+    }
+  ],
+  "limits_of_the_override": [
+    {
+      "id": "L1",
+      "rule": "The override covers the RED lane only. A DAG run is not affected: gate_09 and the Phase 8 block of sections 8.4 and 13.4 stand for every node.",
+      "declared_status": "Inferred",
+      "basis": "CLAUDE.md section 1."
+    },
+    {
+      "id": "L2",
+      "rule": "Sections 13.2 and 13.3 are not overridden. A shorter alternative may hold no organisation, number or identifier absent from the passage it replaces, and may name no departed partner (handoff section 4, rule 4).",
+      "declared_status": "Inferred",
+      "basis": "D1 names sections 8.4 and 13.4 only."
+    },
+    {
+      "id": "L3",
+      "rule": "The 2025 Part B, its page map, the V14 configuration and the fidelity register are not inputs. The 2025 ESR enters only as evidence of what evaluators praised or criticised.",
+      "declared_status": "Confirmed",
+      "basis": "Handoff section 4, rules 1 and 2; finding of msca-dn-stage-b-departed-partners_2026-11-17."
+    },
+    {
+      "id": "L4",
+      "rule": "No model call is made before a human confirms the private consortium register (handoff section 4, rule 3).",
+      "declared_status": "Confirmed",
+      "basis": "Handoff section 4, rule 3."
+    },
+    {
+      "id": "L5",
+      "rule": "The lane writes nothing to docs/tier5_deliverables and declares no gate passed. Private content stays in the private workstation folder of this lane, which the operator names in session only, and on the host. This repository holds metadata only.",
+      "declared_status": "Inferred",
+      "basis": "Same limit as L3 of msca-dn-stage-b-drafting-lane_2026-11-14."
+    }
+  ],
+  "known_gaps": [
+    {
+      "id": "G1",
+      "gap": "D3 is not yet verified: the next host start (SB-T4 prefix start4) will show whether DenyCompute still applies. Only eu.anthropic.claude-opus-4-6-v1 answered on 2026-11-15; the model for R5a needs a test call (R1 of SB, sb_ready.sh).",
+      "owner": "operator",
+      "declared_status": "Unresolved"
+    },
+    {
+      "id": "G2",
+      "gap": "The onward channel to the supervisor is not recorded (G7 of msca-dn-stage-b-export-route_2026-11-14). D5 says a human merges; how the marked copy reaches that human is still open.",
+      "owner": "operator",
+      "declared_status": "Unresolved"
+    }
+  ],
+  "private_content": "None. No partner, person, number, passage or private path."
+}

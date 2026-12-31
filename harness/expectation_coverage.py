@@ -1,7 +1,7 @@
 """
 Coverage-axis grader — "does the section substantively address this expectation?" (E5c).
 
-The first of E5's two axes.  Per MSCA-PF evaluator expectation, the judge is
+The first of E5's two axes.  Per profile evaluator expectation, the judge is
 asked one question over the E5b evidence pack: *does the section, as evidenced
 by this pack, substantively address (and ground) the expectation* — the
 semantic residue the deterministic ``instrument_sections_addressed`` predicate
@@ -60,11 +60,12 @@ from typing import Any
 
 from harness.evidence_pack import (
     DEFAULT_PACK_TOKEN_BUDGET,
+    MAX_PACK_TOKEN_BUDGET,
     DEFAULT_SPAN_BUDGET_FRACTION,
     EvidencePack,
     clean_pass,
 )
-from harness.judge import Judge
+from harness.judge import DiscardedDraw, Judge
 from harness.provenance import ProvenanceRecord
 from harness.routing import RoutingDecision, assert_judgeable
 from harness.rubrics import (
@@ -136,6 +137,10 @@ class CoverageGrade:
     judge_passed: bool | None
     score: float | None
     rationale: str
+    #: Draws discarded as malformed and drawn again (empty on a clean panel).
+    #: Carried by the blind cell, not by :meth:`to_dict`, so a coverage record
+    #: keeps its shape.
+    discarded_draws: tuple[DiscardedDraw, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         """A JSON-serializable view (report / baseline input)."""
@@ -226,6 +231,7 @@ def grade_coverage(
         judge_passed=majority.passed,
         score=majority.score,
         rationale=majority.rationale,
+        discarded_draws=result.discarded_draws,
     )
 
 
@@ -236,7 +242,9 @@ def grade_expectation(
     *,
     token_budget: int = DEFAULT_PACK_TOKEN_BUDGET,
     span_budget_fraction: float = DEFAULT_SPAN_BUDGET_FRACTION,
+    max_token_budget: int | None = MAX_PACK_TOKEN_BUDGET,
     n: int = MIN_MAJORITY_SAMPLES,
+    include_claims: bool = True,
 ) -> CoverageGrade:
     """Build the rubric's evidence pack over *section_path* and grade it.
 
@@ -249,5 +257,7 @@ def grade_expectation(
         section_path,
         token_budget=token_budget,
         span_budget_fraction=span_budget_fraction,
+        max_token_budget=max_token_budget,
+        include_claims=include_claims,
     )
     return grade_coverage(judge, rubric, pack, n=n)

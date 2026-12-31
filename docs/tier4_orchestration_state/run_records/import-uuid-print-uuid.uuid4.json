@@ -1,0 +1,125 @@
+{
+  "schema_id": "orch.run_record.preserved.v1",
+  "run_id": "import uuid; print(uuid.uuid4())",
+  "run_id_is_a_uuid": false,
+  "run_id_is_a_plain_identifier": false,
+  "copied_from": ".claude/runs/import uuid; print(uuid.uuid4())",
+  "manifest_version": "1.1",
+  "library_version": "1.0",
+  "constitution_version": "21430b0",
+  "created_at": "2026-09-30T22:23:10.105594+00:00",
+  "node_states": {
+    "n01_call_analysis": "released",
+    "n02_concept_refinement": "released",
+    "n03_wp_design": "released",
+    "n04_gantt_milestones": "released",
+    "n05_impact_architecture": "released",
+    "n06_implementation_architecture": "released",
+    "n07_budget_gate": "released",
+    "n08c_implementation_drafting": "released",
+    "n08d_assembly": "released",
+    "n08a_excellence_drafting": "released",
+    "n08f_revision": "released",
+    "n08b_impact_drafting": "released",
+    "n08e_evaluator_review": "released"
+  },
+  "node_failure_details": {
+    "n01_call_analysis": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    },
+    "n02_concept_refinement": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    },
+    "n03_wp_design": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    },
+    "n04_gantt_milestones": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    },
+    "n05_impact_architecture": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    },
+    "n06_implementation_architecture": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    },
+    "n07_budget_gate": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    },
+    "n08a_excellence_drafting": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    },
+    "n08c_implementation_drafting": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    },
+    "n08b_impact_drafting": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    },
+    "n08d_assembly": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    },
+    "n08e_evaluator_review": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    },
+    "n08f_revision": {
+      "failure_origin": null,
+      "exit_gate_evaluated": true,
+      "failure_reason": null,
+      "failure_category": null
+    }
+  },
+  "reuse_decisions": null,
+  "reuse_decisions_note": "The manifest holds no reuse_decisions key. The reuse-eligible nodes n08a_excellence_drafting, n08b_impact_drafting, n08c_implementation_drafting were dispatched, so each produced a decision. The scheduler persists a decision to the manifest only when it reuses, and these nodes ran fresh. A not_reused decision reaches run_summary.json only. The next dispatch under the same run id overwrites that file. Nothing durable records what they decided.",
+  "reuse_policy": {
+    "reuse_policy_for_run": "import uuid; print(uuid.uuid4())",
+    "approved_artifacts": []
+  },
+  "surviving_run_summary": {
+    "overall_status": "pass",
+    "phase_scope": null,
+    "dispatched_nodes": [
+      "n08f_revision"
+    ],
+    "started_at": "2026-10-02T12:30:24.601019+00:00",
+    "completed_at": "2026-10-02T12:47:13.484221+00:00",
+    "gate_results_index": {
+      "gate_12_constitutional_compliance": "docs/tier4_orchestration_state/phase_outputs/phase8_drafting_review/gate_12_result.json"
+    }
+  },
+  "run_summary_caveat": "A run summary is rewritten by each dispatch under the same run id. This run dispatched 13 nodes, so the summary preserved here describes only its last dispatch: n08f_revision. The node states and reuse decisions above come from the manifest, which is cumulative and loses nothing."
+}

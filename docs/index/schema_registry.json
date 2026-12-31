@@ -55,6 +55,125 @@
       "canonical_path": "docs/tier4_orchestration_state/checkpoints/phase8_checkpoint.json",
       "provenance_class": "run_produced",
       "description": "Phase 8 checkpoint with gate results confirmation"
+    },
+    {
+      "schema_id": "orch.dev_graph.snapshot.v1",
+      "artifact": "snapshot.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/snapshot.json",
+      "provenance_class": "derived",
+      "description": "Dev-graph snapshot: rebuildable index over Tier 3 records, source materials and document snapshots with content-derived identity; the before and after snapshot of every recorded change is also stored content-addressed under docs/tier4_orchestration_state/dev_graph/snapshots/<snapshot id hex>.json"
+    },
+    {
+      "schema_id": "orch.dev_graph.document_snapshot.v1",
+      "artifact": "<document_id>/<content version hex>.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/documents/",
+      "provenance_class": "manually_placed",
+      "description": "Immutable document snapshot record written once by import_document; lifecycle state imported, draft, submitted or superseded"
+    },
+    {
+      "schema_id": "orch.dev_graph.document_snapshot.v2",
+      "artifact": "<document_id>/<content version hex>.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/documents/",
+      "provenance_class": "derived",
+      "description": "Document snapshot record as v1, plus: a source_grounded claim must carry a verified_span (plans/msca_dn_pre_evaluation_spec.md decision 17). v1 records are grandfathered; written by import_candidate or import_document with schema_id=v2"
+    },
+    {
+      "schema_id": "orch.dev_graph.package_manifest.v1",
+      "artifact": "<package id hex>/manifest.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/packages/",
+      "provenance_class": "derived",
+      "description": "Evidence package manifest: inclusions with reasons, mandatory dependencies, exclusions with reasons, unresolved items, completeness and package hash, under one view policy and budget"
+    },
+    {
+      "schema_id": "orch.dev_graph.evidence_package.v1",
+      "artifact": "<package id hex>/package.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/packages/",
+      "provenance_class": "derived",
+      "description": "Immutable evidence package items written beside their manifest by dev_graph_package_manifest_writer"
+    },
+    {
+      "schema_id": "orch.dev_graph.change_record.v1",
+      "artifact": "<change_id>.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/changes/",
+      "provenance_class": "derived",
+      "description": "Approved change record: record path, before and after snapshot ids and record versions, and the change set (nodes by id and version, edges by label including removals); written once by record_change"
+    },
+    {
+      "schema_id": "orch.dev_graph.record_version.v1",
+      "artifact": "<content version hex>.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/record_versions/",
+      "provenance_class": "derived",
+      "description": "Content-addressed archive of a Tier 3 record version replaced by an approved change; the old version stays retrievable"
+    },
+    {
+      "schema_id": "orch.dev_graph.run_records.v1",
+      "artifact": "run_records.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/run_records.json",
+      "provenance_class": "manually_placed",
+      "description": "Durable run records the impact planner reads: artifacts and checks with declared inputs, dependency edges and package; null inputs mean unknown coverage"
+    },
+    {
+      "schema_id": "orch.dev_graph.impact_plan.v1",
+      "artifact": "<plan id hex>/plan.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/impact_plans/",
+      "provenance_class": "derived",
+      "description": "Shadow impact planner advisory: affected records, passages, evidence, artifacts and checks with reason paths and one action each (rerun, reuse-under-policy, reconsider); newly relevant sources flagged; never consumed at runtime"
+    },
+    {
+      "schema_id": "orch.dev_graph.shadow_comparison.v1",
+      "artifact": "<comparison id hex>/comparison.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/shadow_comparisons/",
+      "provenance_class": "derived",
+      "description": "Shadow comparison of a planner advisory against the reuse decision a run manifest recorded: one diagnostic (agreed, planner_narrower, planner_broader) with a row per node; never consumed at runtime"
+    },
+    {
+      "schema_id": "orch.run_record.preserved.v1",
+      "artifact": "<run id slug>.json",
+      "canonical_path": "docs/tier4_orchestration_state/run_records/",
+      "provenance_class": "derived",
+      "description": "Tier 4 copy of a run manifest, written by tools/preserve_run_manifests.py. The file is named by runner.run_context.run_id_slug and carries the true run id inside. It holds node states, failure metadata, reuse decisions (null when the manifest holds no key), the reuse policy and the surviving run summary. The shadow comparison reads it by slug when a run id cannot address .claude/runs."
+    },
+    {
+      "schema_id": "orch.dev_graph.change_scenario.v1",
+      "artifact": "<scenario_id>/scenario.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/change_scenarios/",
+      "provenance_class": "derived",
+      "description": "One scripted change scenario run in a sandbox: its contract, its arms with outcome, change set, contract verdict, advisory summary and shadow comparisons, and for an enacted scenario whether the replay reproduced the enacted snapshots; written by tools/run_demo_change_scenarios.py through runner.dev_graph.scenarios"
+    },
+    {
+      "schema_id": "orch.dev_graph.change_scenario_index.v1",
+      "artifact": "index.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/change_scenarios/index.json",
+      "provenance_class": "derived",
+      "description": "Roll-up of every change scenario: record path, before snapshot id, enactment path when the world holds one, and per arm the outcome, verdict, advisory path and shadow diagnostics"
+    },
+    {
+      "schema_id": "orch.dev_graph.scenario_enactment.v1",
+      "artifact": "<scenario_id>/enactment.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/change_scenarios/",
+      "provenance_class": "derived",
+      "description": "A scenario recorded on the world itself: one change record per accepted arm with before and after snapshot ids and record versions, the advisory plan at its canonical path and what it asks of each reuse-eligible node; written once by runner.dev_graph.scenarios.enact_scenario"
+    },
+    {
+      "schema_id": "orch.dev_graph.scenario_rerun.v1",
+      "artifact": "<scenario_id>/reruns/<run_id>.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/change_scenarios/",
+      "provenance_class": "derived",
+      "description": "One dispatched run compared with every enacted arm's advisory: one shadow comparison or recorded refusal per arm, every planner_narrower row listed for investigation, and the recorded reason once there is one; written once per run id by runner.dev_graph.scenarios.record_rerun"
+    },
+    {
+      "schema_id": "orch.dev_graph.revision_record.v1",
+      "artifact": "<revision_id>.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/revisions/",
+      "provenance_class": "derived",
+      "description": "Revision record: the contract, the check verdict (accepted, rejected naming the protected node, flagged_for_review) with change classes and unresolved items carried unresolved, and on acceptance the created candidate version with provenance (supersedes, change_id, evidence); written once by dev_graph_revision_record_writer"
+    },
+    {
+      "schema_id": "orch.dev_graph.esr_intake.v1",
+      "artifact": "<intake_id>.json",
+      "canonical_path": "docs/tier4_orchestration_state/dev_graph/intake/",
+      "provenance_class": "manually_placed",
+      "description": "ESR intake record: availability declared from the closed set unknown, unavailable, not_applicable, available (never derived; a prior submission stays unknown), the bound submission and call identifiers, the document concerned, and the permitted purpose (blind_pre_evaluation or esr_informed_review); written once by record_esr_intake, read by the blind assessment lane"
     }
   ]
 }
